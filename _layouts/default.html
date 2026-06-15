@@ -16,10 +16,8 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
   <!-- SEO -->
   {%- seo -%}
-  <!-- Google Analytics (production only) -->
-  {%- if jekyll.environment == 'production' and site.google_analytics -%}
-    {%- include google-analytics.html -%}
-  {%- endif -%}
+  <!-- Analytics consent state is available in all environments; analytics loading stays production-only -->
+  {%- include google-analytics.html -%}
 </head>
 <body>
 
@@ -124,6 +122,24 @@
   </main>
 
   {%- include footer.html -%}
+
+  <div class="analytics-consent-modal" id="analytics-consent-modal" aria-hidden="true" hidden>
+      <aside class="analytics-consent-panel" role="dialog" aria-labelledby="analytics-consent-title">
+        <div class="analytics-consent-content">
+          <p class="analytics-consent-kicker">Privacy & cookies</p>
+          <h2 id="analytics-consent-title">{{ t.footer.analytics_title }}</h2>
+          <p class="analytics-consent-copy">{{ t.footer.analytics_intro }}</p>
+          <p class="analytics-consent-copy analytics-consent-copy--small">
+            <a href="{{ '/cookie-policy/' | relative_url }}" class="footer-link">{{ t.footer.cookie_policy }}</a>
+            · <a href="{{ '/privacy-policy/' | relative_url }}" class="footer-link">{{ t.footer.privacy_policy }}</a>
+          </p>
+        </div>
+        <div class="analytics-consent-actions">
+          <button type="button" class="btn" data-consent-decline>{{ t.footer.decline_all }}</button>
+          <button type="button" class="btn primary" data-consent-accept>{{ t.footer.accept_all }}</button>
+        </div>
+      </aside>
+  </div>
 
   <script>
     (function() {
@@ -390,6 +406,45 @@
 
     updateDiscordCount();
     setInterval(updateDiscordCount, 60000); // Refresh every 60 seconds
+
+    const consentModal = document.getElementById('analytics-consent-modal');
+    const consentApi = window.__analyticsConsent;
+
+    function openConsentModal() {
+      if (!consentModal) return;
+      consentModal.hidden = false;
+      consentModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('consent-modal-open');
+    }
+
+    function closeConsentModal() {
+      if (!consentModal) return;
+      consentModal.hidden = true;
+      consentModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('consent-modal-open');
+    }
+
+    function applyChoice(choice) {
+      if (consentApi && typeof consentApi.saveChoice === 'function') {
+        consentApi.saveChoice(choice);
+      }
+      if (choice === 'accepted' && consentApi && typeof consentApi.loadAnalytics === 'function') {
+        consentApi.loadAnalytics();
+      }
+      closeConsentModal();
+    }
+
+    document.querySelectorAll('[data-open-consent-modal]').forEach(btn => btn.addEventListener('click', openConsentModal));
+    document.querySelectorAll('[data-close-consent-modal]').forEach(btn => btn.addEventListener('click', closeConsentModal));
+    document.querySelector('[data-consent-accept]')?.addEventListener('click', function() { applyChoice('accepted'); });
+    document.querySelector('[data-consent-decline]')?.addEventListener('click', function() { applyChoice('declined'); });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !consentModal?.hidden) closeConsentModal();
+    });
+
+    if (consentApi && consentApi.shouldShowModal()) {
+      openConsentModal();
+    }
   </script>
 
 </body>

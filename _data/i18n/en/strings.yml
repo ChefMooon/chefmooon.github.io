@@ -130,6 +130,14 @@ footer:
   built_by: "Built by"
   hosted_on: "Hosted on"
   rss: "RSS"
+  privacy_preferences: "Privacy Preferences"
+  cookie_policy: "Cookie Policy"
+  privacy_policy: "Privacy Policy"
+  analytics_title: "Analytics consent"
+  analytics_intro: "We use analytics to understand how visitors use this site. You can choose whether to allow analytics cookies and tracking."
+  accept_all: "Accept analytics"
+  decline_all: "Decline analytics"
+  policy_link_text: "Review our policies"
 
 # Compatibility section (migrated from old _data/i18n/en.yml)
 compatibility:
