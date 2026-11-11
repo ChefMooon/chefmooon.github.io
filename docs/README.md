@@ -47,6 +47,9 @@ Comprehensive styling guide documenting the design system, CSS patterns, and com
 
 ## Build & Validation
 
+### [local-development.md](local-development.md)
+Setup, local preview, project structure, tests, troubleshooting, and deployment for developers.
+
 ### [translations.md](translations.md)
 Runbook for the translation workflow with jekyll-polyglot. Covers adding a new language, maintaining i18n keys, Lokalise sync, fallback behavior, and release checks.
 
