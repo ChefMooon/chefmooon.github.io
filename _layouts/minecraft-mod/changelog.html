@@ -8,7 +8,7 @@ layout: minecraft-mod/base
 
 <article class="post">
 
-    <section class="hero" style="padding-top: 2.5rem; padding-bottom: 1.5rem;">
+    <section class="hero hero--compact">
         <div class="container">
             <header class="minecraft-mod-header">
                 <h1 class="hero-title">{{ mod_info.title | escape }} {{ t.nav.changelog }}</h1>
@@ -16,7 +16,7 @@ layout: minecraft-mod/base
         </div>
     </section>
 
-    <section style="padding: 0 0 2rem;">
+    <section class="section--pb-2">
         <div class="container">
             <div class="post-content">
                 {{ content }}
@@ -27,7 +27,7 @@ layout: minecraft-mod/base
     {%- assign filtered_posts = site.posts | where: "mod_id", page.mod_id | sort: "date" | reverse -%}
 
     {%- if filtered_posts.size > 0 -%}
-        <section style="padding: 0 0 3rem;">
+        <section class="section--pb-3">
             <div class="container">
                 <h2 class="section-heading">{{ t.layout.all_entries }}</h2>
                 <div class="mod-changelog-list">

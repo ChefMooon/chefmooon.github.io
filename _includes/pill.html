@@ -1,0 +1,5 @@
+{%- if include.as_span -%}
+<span class="social-pill social-pill--static{% if include.extra_class %} {{ include.extra_class }}{% endif %}"{% if include.color %} style="--pill-color: {{ include.color }}"{% endif %}>{% if include.pulse %}<span class="discord-pulse"></span>{% endif %}{% if include.icon_svg %}{% svg_icon include.icon_svg %}{% elsif include.icon %}{{ include.icon }}{% endif %} {{ include.label }}</span>
+{%- else -%}
+<a class="social-pill{% if include.color %} social-pill--brand{% endif %}{% if include.extra_class %} {{ include.extra_class }}{% endif %}" href="{{ include.href }}"{% if include.external %} target="_blank" rel="noopener"{% endif %}{% if include.current %} aria-current="page"{% endif %}{% if include.color %} style="--pill-color: {{ include.color }}"{% endif %}>{% if include.pulse %}<span class="discord-pulse"></span>{% endif %}{% if include.icon_svg %}{% svg_icon include.icon_svg %}{% elsif include.icon %}{{ include.icon }}{% endif %} {{ include.label }}</a>
+{%- endif -%}

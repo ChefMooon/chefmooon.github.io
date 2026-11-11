@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /privacy-policy/
 ---
 
-<section class="container" style="padding: 2rem 1rem 4rem; max-width: 900px; margin: 0 auto; line-height: 1.6;">
+<section class="container legal-policy-content">
   <h1>Privacy Policy</h1>
   <p>Last updated: June 15, 2026</p>
 

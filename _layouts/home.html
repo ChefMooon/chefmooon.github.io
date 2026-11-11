@@ -12,20 +12,21 @@ layout: default
 		<div class="hero-socials">
 			<div class="social-pills">
 				{% for social in site.data.socials %}
-					<a class="social-pill" href="{{ social.url }}"{% if social.url contains '://' %} target="_blank" rel="noopener"{% endif %} style="--pill-color: {{ social.color }}">
-						{% if social.pulse %}<span class="discord-pulse" style="margin-right: 0.25rem;"></span>{% endif %}
-						{% if social.icon_svg %}{% svg_icon social.icon_svg %}{% elsif social.icon %}{{ social.icon }}{% endif %} {{ social.label }}
-					</a>
+					{% if social.url contains '://' %}
+						{% include pill.html href=social.url label=social.label icon_svg=social.icon_svg icon=social.icon color=social.color pulse=social.pulse external=true %}
+					{% else %}
+						{% include pill.html href=social.url label=social.label icon_svg=social.icon_svg icon=social.icon color=social.color pulse=social.pulse %}
+					{% endif %}
 				{% endfor %}
 			</div>
 		</div>
 	</div>
 </section>
 
-<section style="padding: 2rem 0;">
+<section class="section--py-2">
 	<div class="container">
 		<h2 class="section-heading">{{ t.layout.minecraft_mods }}</h2>
-		<div style="display: flex; flex-direction: column; gap: 0.75rem;">
+		<div class="stack-md">
 			{% for mod in site.data.minecraft_mods %}
 				{%- assign mod_i18n = site.data.i18n[site.active_lang].strings.mods[mod.id] -%}
 				{%- unless mod_i18n -%}{%- assign mod_i18n = site.data.i18n.en.strings.mods[mod.id] -%}{%- endunless -%}
@@ -44,10 +45,10 @@ layout: default
 	</div>
 </section>
 
-<section style="padding: 2rem 0 4rem;">
+<section class="section--page">
 	<div class="container">
 		<h2 class="section-heading">{{ t.layout.recent_updates }}</h2>
-		<div style="display: flex; flex-direction: column; gap: 0.5rem;">
+		<div class="stack-sm">
 			{% assign posts = site.posts %}
 			{% assign date_format = site.minima.date_format | default: "%b %-d, %Y" %}
 			{% for post in posts limit:5 %}
@@ -62,7 +63,7 @@ layout: default
 				</a>
 			{% endfor %}
 			{% if posts.size > 5 %}
-				<a href="{{ '/recent-updates/' | relative_url }}" style="color: var(--muted); font-size: 0.875rem; text-decoration: none; margin-top: 0.5rem; display: inline-block;">{{ t.layout.view_all_updates }}</a>
+				<a class="home-all-updates-link" href="{{ '/recent-updates/' | relative_url }}">{{ t.layout.view_all_updates }}</a>
 			{% endif %}
 		</div>
 	</div>

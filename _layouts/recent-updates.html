@@ -5,7 +5,7 @@ layout: default
 {%- assign t = site.data.i18n[site.active_lang].strings -%}
 {%- unless t -%}{%- assign t = site.data.i18n.en.strings -%}{%- endunless -%}
 
-<section style="padding: 2rem 0 4rem;">
+<section class="section--page">
 	<div class="container">
 		<h1 class="section-heading">{{ page.title | escape }}</h1>
 
@@ -16,13 +16,13 @@ layout: default
 		{% endif %}
 
 		{%- if posts.size > 0 -%}
-			<div class="updates-list" style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem;">
+			<div class="updates-list updates-list--spaced">
 				{%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
 				{%- for post in posts -%}
 					{% assign mod_info = site.data.minecraft_mods | where: "id", post.mod_id | first %}
 					<a class="update-card" href="{{ post.url | relative_url }}">
 						<span class="update-card-date">{{ post.date | date: date_format }}</span>
-						<div style="display: flex; flex-direction: column; gap: 0.25rem;">
+						<div class="update-card-details">
 							{%- if post.mod_id -%}
 								<span class="update-card-mod">{{ mod_info.title | escape }}</span>
 							{%- endif -%}
@@ -47,17 +47,17 @@ layout: default
 			</div>
 
 			{% if site.paginate %}
-				<div class="pagination-container" style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
-					<div style="display: flex; align-items: center; gap: 0.75rem;">
+				<div class="pagination-container pagination-container--spaced">
+					<div class="pagination-controls">
 						{%- if paginator.previous_page %}
-							<a href="{{ paginator.previous_page_path | relative_url }}" class="update-card" style="text-decoration: none; width: auto;">
-							<span style="color: var(--green);">{{ t.layout.previous }}</span>
+							<a href="{{ paginator.previous_page_path | relative_url }}" class="update-card pagination-link">
+							<span class="pagination-link-label">{{ t.layout.previous }}</span>
 							</a>
 						{%- endif %}
-						<span style="color: var(--muted); font-family: 'Space Mono', monospace;">{{ t.layout.page }} {{ paginator.page }}</span>
+						<span class="pagination-current">{{ t.layout.page }} {{ paginator.page }}</span>
 						{%- if paginator.next_page %}
-							<a href="{{ paginator.next_page_path | relative_url }}" class="update-card" style="text-decoration: none; width: auto;">
-							<span style="color: var(--green);">{{ t.layout.next }}</span>
+							<a href="{{ paginator.next_page_path | relative_url }}" class="update-card pagination-link">
+							<span class="pagination-link-label">{{ t.layout.next }}</span>
 							</a>
 						{%- endif %}
 					</div>

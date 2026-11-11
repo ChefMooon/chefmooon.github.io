@@ -18,6 +18,12 @@
   {%- seo -%}
   <!-- Analytics consent state is available in all environments; analytics loading stays production-only -->
   {%- include google-analytics.html -%}
+  <script defer src="{{ '/assets/js/analytics-consent.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/theme-toggle.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/nav-dropdown.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/mobile-menu.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/discord-count.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/consent-modal.js' | relative_url }}"></script>
 </head>
 <body>
 
@@ -29,7 +35,7 @@
       </a>
       <ul class="nav-links">
         <li class="nav-dropdown">
-          <button class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+          <button class="nav-link nav-dropdown-trigger{% if page.mod_id %} active{% endif %}"{% if page.mod_id %} aria-current="page"{% endif %} aria-expanded="false" aria-haspopup="true">
             {{ t.nav.mods }}
             <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 12 15 18 9"></polyline>
@@ -56,8 +62,8 @@
             </ul>
           </div>
         </li>
-        <li><a class="nav-link" href="{{ '/recent-updates/' | relative_url }}">{{ t.nav.updates }}</a></li>
-        <li><a class="nav-link" href="{{ '/about/' | relative_url }}">{{ t.nav.about }}</a></li>
+        <li><a class="nav-link{% assign route_prefix = page.url | slice: 0, 15 %}{% if route_prefix == '/recent-updates' %} active{% endif %}" href="{{ '/recent-updates/' | relative_url }}"{% if route_prefix == '/recent-updates' %} aria-current="page"{% endif %}>{{ t.nav.updates }}</a></li>
+        <li><a class="nav-link{% assign route_prefix = page.url | slice: 0, 6 %}{% if route_prefix == '/about' %} active{% endif %}" href="{{ '/about/' | relative_url }}"{% if route_prefix == '/about' %} aria-current="page"{% endif %}>{{ t.nav.about }}</a></li>
       </ul>
       
       <!-- Mobile hamburger button -->
@@ -90,7 +96,7 @@
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
-        <ul class="mobile-submenu" id="mobile-mods-list" style="display: none;">
+        <ul class="mobile-submenu" id="mobile-mods-list">
           {%- for mod in site.data.minecraft_mods -%}
           <li class="mobile-mod-item">
             <button class="mobile-mod-toggle" data-mod-id="{{ mod.id }}" aria-expanded="false">
@@ -99,7 +105,7 @@
                 <polyline points="9 6 15 12 9 18"></polyline>
               </svg>
             </button>
-            <ul class="mobile-mod-submenu" style="display: none;">
+            <ul class="mobile-mod-submenu">
               <li><a href="{{ '/' | relative_url }}{{ mod.id }}">{{ t.nav.home }}</a></li>
               <li><a href="{{ '/' | relative_url }}{{ mod.id }}/wiki/{{ mod.wiki_default_minecraft_version }}/home">{{ t.nav.wiki }}</a></li>
               <li><a href="{{ '/' | relative_url }}{{ mod.id }}/changelog">{{ t.nav.changelog }}</a></li>
@@ -141,311 +147,7 @@
       </aside>
   </div>
 
-  <script>
-    (function() {
-      const dropdown = document.querySelector('.nav-dropdown');
-      const trigger = document.querySelector('.nav-dropdown-trigger');
-      const menu = document.querySelector('.nav-dropdown-menu');
-      const modToggles = document.querySelectorAll('.dropdown-mod-toggle');
-      let isDesktop = window.innerWidth >= 768;
-      let isOpen = false;
-      let wasOpenedByClick = false;
-      let closeDropdownTimeout = null;
-
-      function updateMediaQuery() {
-        isDesktop = window.innerWidth >= 768;
-      }
-
-      function openDropdown() {
-        // Cancel any pending close
-        if (closeDropdownTimeout) {
-          clearTimeout(closeDropdownTimeout);
-          closeDropdownTimeout = null;
-        }
-        if (!isOpen) {
-          isOpen = true;
-          menu.classList.add('open');
-          trigger.setAttribute('aria-expanded', 'true');
-        }
-      }
-
-      function closeSubmenu(toggle, delay = 0) {
-        const performClose = () => {
-          const submenu = toggle.nextElementSibling;
-          if (submenu) {
-            submenu.classList.remove('open');
-            submenu.setAttribute('inert', '');
-            toggle.setAttribute('aria-expanded', 'false');
-          }
-        };
-
-        if (delay > 0) {
-          setTimeout(performClose, delay);
-        } else {
-          performClose();
-        }
-      }
-
-      function closeDropdown(delay = 0) {
-        if (closeDropdownTimeout) {
-          clearTimeout(closeDropdownTimeout);
-          closeDropdownTimeout = null;
-        }
-
-        const performClose = () => {
-          if (isOpen) {
-            isOpen = false;
-            menu.classList.remove('open');
-            trigger.setAttribute('aria-expanded', 'false');
-            wasOpenedByClick = false;
-            // Close all submenus
-            modToggles.forEach(toggle => {
-              closeSubmenu(toggle);
-            });
-          }
-        };
-
-        if (delay > 0) {
-          closeDropdownTimeout = setTimeout(performClose, delay);
-        } else {
-          performClose();
-        }
-      }
-
-      function toggleDropdown() {
-        if (isOpen) {
-          // Only close if it was opened by a click, otherwise mark it as clicked-open
-          if (wasOpenedByClick) {
-            closeDropdown();
-          } else {
-            wasOpenedByClick = true;
-          }
-        } else {
-          openDropdown();
-          wasOpenedByClick = true;
-        }
-      }
-
-      // Click handler for main trigger button
-      trigger.addEventListener('click', function(e) {
-        e.stopPropagation();
-        toggleDropdown();
-      });
-
-      // Hover handlers (desktop only)
-      dropdown.addEventListener('mouseenter', function() {
-        if (isDesktop && !wasOpenedByClick) {
-          openDropdown();
-        }
-      });
-
-      dropdown.addEventListener('mouseleave', function() {
-        if (isDesktop && !wasOpenedByClick) {
-          closeDropdown(150);
-        }
-      });
-
-      // Mod submenu toggles
-      modToggles.forEach(toggle => {
-        // Initialize submenu as inert (not in tab order)
-        const submenu = toggle.nextElementSibling;
-        if (submenu) {
-          submenu.setAttribute('inert', '');
-        }
-
-        toggle.addEventListener('click', function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          const submenu = this.nextElementSibling;
-          const isExpanded = this.getAttribute('aria-expanded') === 'true';
-          
-          if (isExpanded) {
-            closeSubmenu(this);
-          } else {
-            // Close all other submenus first (accordion behavior)
-            modToggles.forEach(otherToggle => {
-              if (otherToggle !== this) {
-                closeSubmenu(otherToggle);
-              }
-            });
-            submenu.classList.add('open');
-            submenu.removeAttribute('inert');
-            this.setAttribute('aria-expanded', 'true');
-          }
-        });
-      });
-
-      // Close on click outside
-      document.addEventListener('click', function(e) {
-        if (!dropdown.contains(e.target)) {
-          closeDropdown();
-        }
-      });
-
-      // Keyboard navigation
-      trigger.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleDropdown();
-        } else if (e.key === 'Escape') {
-          closeDropdown();
-          trigger.focus();
-        } else if (e.key === 'ArrowDown' && isOpen) {
-          e.preventDefault();
-          const firstToggle = menu.querySelector('.dropdown-mod-toggle');
-          if (firstToggle) firstToggle.focus();
-        }
-      });
-
-      // Handle Escape key in menu
-      menu.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          closeDropdown();
-          trigger.focus();
-        }
-      });
-
-      // Close on window resize to reset state
-      window.addEventListener('resize', updateMediaQuery);
-
-      // Prevent dropdown from closing when tabbing within it
-      menu.addEventListener('focusout', function(e) {
-        if (!dropdown.contains(e.relatedTarget) && !trigger.contains(e.relatedTarget)) {
-          closeDropdown();
-        }
-      });
-    })();
-
-    // Mobile menu functionality
-    (function() {
-      const hamburger = document.getElementById('mobile-menu-trigger');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const modsToggle = document.getElementById('mobile-mods-toggle');
-      const modsList = document.getElementById('mobile-mods-list');
-      const modToggles = document.querySelectorAll('.mobile-mod-toggle');
-      const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
-
-      // Hamburger toggle
-      hamburger.addEventListener('click', function() {
-        const isOpen = mobileMenu.classList.toggle('open');
-        hamburger.classList.toggle('open', isOpen);
-        hamburger.setAttribute('aria-expanded', isOpen);
-      });
-
-      // Mods dropdown toggle in mobile menu
-      modsToggle.addEventListener('click', function() {
-        const isOpen = modsList.style.display !== 'none';
-        modsList.style.display = isOpen ? 'none' : 'block';
-        modsToggle.setAttribute('aria-expanded', !isOpen);
-      });
-
-      // Individual mod submenu toggles
-      modToggles.forEach(toggle => {
-        toggle.addEventListener('click', function(e) {
-          e.preventDefault();
-          const submenu = this.nextElementSibling;
-          const isOpen = submenu.style.display !== 'none';
-          
-          // Close all other submenus
-          document.querySelectorAll('.mobile-mod-submenu').forEach(menu => {
-            if (menu !== submenu) {
-              menu.style.display = 'none';
-            }
-          });
-          
-          // Toggle current submenu
-          submenu.style.display = isOpen ? 'none' : 'block';
-          this.setAttribute('aria-expanded', !isOpen);
-        });
-      });
-
-      // Close mobile menu when clicking a link
-      mobileMenuLinks.forEach(link => {
-        link.addEventListener('click', function() {
-          mobileMenu.classList.remove('open');
-          hamburger.classList.remove('open');
-          hamburger.setAttribute('aria-expanded', false);
-        });
-      });
-
-      // Close mobile menu when clicking outside
-      document.addEventListener('click', function(e) {
-        if (!document.querySelector('nav').contains(e.target)) {
-          mobileMenu.classList.remove('open');
-          hamburger.classList.remove('open');
-          hamburger.setAttribute('aria-expanded', false);
-        }
-      });
-
-      // Close mobile menu on Escape key
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-          mobileMenu.classList.remove('open');
-          hamburger.classList.remove('open');
-          hamburger.setAttribute('aria-expanded', false);
-        }
-      });
-    })();
-
-    // Discord live member count
-    const DISCORD_SERVER_ID = '1159501560997498952';
-
-    async function updateDiscordCount() {
-      try {
-        const res = await fetch(`https://discord.com/api/guilds/${DISCORD_SERVER_ID}/widget.json`);
-        const data = await res.json();
-        const el = document.getElementById('discord-count');
-        if (el && data.presence_count !== undefined) {
-          el.textContent = data.presence_count;
-        }
-      } catch (e) {
-        // Silently fail — button still works without the count
-      }
-    }
-
-    updateDiscordCount();
-    setInterval(updateDiscordCount, 60000); // Refresh every 60 seconds
-
-    const consentModal = document.getElementById('analytics-consent-modal');
-    const consentApi = window.__analyticsConsent;
-
-    function openConsentModal() {
-      if (!consentModal) return;
-      consentModal.hidden = false;
-      consentModal.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('consent-modal-open');
-    }
-
-    function closeConsentModal() {
-      if (!consentModal) return;
-      consentModal.hidden = true;
-      consentModal.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('consent-modal-open');
-    }
-
-    function applyChoice(choice) {
-      if (consentApi && typeof consentApi.saveChoice === 'function') {
-        consentApi.saveChoice(choice);
-      }
-      if (choice === 'accepted' && consentApi && typeof consentApi.loadAnalytics === 'function') {
-        consentApi.loadAnalytics();
-      }
-      closeConsentModal();
-    }
-
-    document.querySelectorAll('[data-open-consent-modal]').forEach(btn => btn.addEventListener('click', openConsentModal));
-    document.querySelectorAll('[data-close-consent-modal]').forEach(btn => btn.addEventListener('click', closeConsentModal));
-    document.querySelector('[data-consent-accept]')?.addEventListener('click', function() { applyChoice('accepted'); });
-    document.querySelector('[data-consent-decline]')?.addEventListener('click', function() { applyChoice('declined'); });
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && !consentModal?.hidden) closeConsentModal();
-    });
-
-    if (consentApi && consentApi.shouldShowModal()) {
-      openConsentModal();
-    }
-  </script>
+  <!-- Scripts are deferred from the document head. -->
 
 </body>
 </html>

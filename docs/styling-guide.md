@@ -35,9 +35,9 @@ All colors are defined as CSS custom properties (variables) in `assets/css/main.
 ### Typography
 
 **Font Families:**
-- **UI & Headings**: `'Raleway', sans-serif` (weight: 800 for headings, 400 for body)
-- **Monospace/Accent**: `'Space Mono', monospace` (weight: 800 for display, 600 for nav)
-- **Body Text**: `'Inter', sans-serif` (for body paragraphs)
+- **Body and headings**: `'Inter', sans-serif`; body uses weight 400 and h1–h6 use weight 800 by default.
+- **Component headings and code**: Components that explicitly assign Space Mono retain it (for example `.hero-title`, `.section-heading`, `.mod-card-name`, and `.mod-tab`); `code`, `pre`, and `.meta` use `'Space Mono', monospace`.
+- There is no global Space Mono heading rule. Check component classes in `assets/css/main.css` before changing heading typography.
 
 **Font Weight Usage:**
 - `300`: Subtitle/secondary content
@@ -106,18 +106,16 @@ All main content uses a centered container with maximum width and horizontal pad
 
 ### Section Pattern
 
-Standard sections with padding and optional top border:
+Use the shared container class to center content and apply the standard horizontal gutter:
 
 ```html
-<section style="padding: 2rem 0;">
-  <div class="container">
-    <h2 class="section-heading">Section Title</h2>
-    <!-- Section content -->
-  </div>
+<section class="container">
+  <h2 class="section-heading">Section Title</h2>
+  <!-- Section content -->
 </section>
 
-<section style="padding: 2rem 0 4rem;">
-  <!-- Last section with extra bottom padding -->
+<section class="container">
+  <!-- Additional section content -->
 </section>
 ```
 
@@ -220,34 +218,75 @@ Compact card for showing recent updates/posts:
 - translateX: 4px (slide right)
 - Background: var(--surface2)
 
-### Social Pills
+### Pills
 
-Colored pill buttons for social links:
+Use `_includes/pill.html` to render shared pill markup. It accepts `label` and, for links, `href`; optional parameters are `icon`, `icon_svg`, `external`, `current`, `pulse`, `as_span`, `extra_class`, and `color`.
 
 ```html
 <div class="social-pills">
-  <a class="social-pill" href="https://discord.gg/..." target="_blank" rel="noopener" 
-     style="--pill-color: #5b65ea">
-    🎮 Discord
-  </a>
+  {%- include pill.html label="Discord" href="https://discord.gg/..." external=true icon="🎮" color="var(--brand-discord)" -%}
 </div>
 ```
 
 **Key Features:**
-- Uses `--pill-color` custom property per link
-- Border: `1.5px solid var(--pill-color)`
-- Transparent background with colored text
-- Hover: brightness filter + translateY lift
+- Pills without `color` are neutral: surface background, text and border tokens, with a green border on hover.
+- Pass `color` only for a brand pill. Brand pills use `--pill-color` and retain their brand treatment.
+- `as_span=true` renders non-interactive text; `extra_class` adds a class such as a pagination modifier.
+- Keep brand colors in the `--brand-discord`, `--brand-bluesky`, `--brand-github`, `--brand-modrinth`, and `--brand-curseforge` tokens. Do not hardcode brand hex values in templates.
 
 **CSS Classes:**
 ```css
 .social-pills         /* Flex container, gap 0.5rem, flex-wrap */
-.social-pill          /* Pill styling - padding 0.5rem 1rem */
+.social-pill          /* Shared neutral or brand pill styling */
 ```
 
 **Hover Effects:**
-- filter: `brightness(1.2)`
-- transform: `translateY(-2px)`
+- Neutral pills change to `var(--surface2)` and use a green border on hover.
+- Brand pills retain their brand color and use a brightness hover effect.
+
+### Mod Tabs
+
+Use `.mod-tabs` for the navigation row and `.mod-tab` for each link. Set the selected mod accent on the containing row with `--tab-accent`; the underline, hover and focus ring use that value, falling back to `var(--green)`.
+
+```html
+<nav class="mod-tabs" style="--tab-accent: #379992">
+  <a class="mod-tab is-current" aria-current="page" href="/mod/">Home</a>
+</nav>
+```
+
+### Layout utilities and inline styles
+
+The shared utilities include `.container` (centered, max-width 1100px with horizontal padding) and `.sr-only` (visually hidden but available to assistive technology). Phase 3 also added these layout and behavior helpers:
+
+| Class | Effect |
+| --- | --- |
+| `.hero--compact` | Reduces hero vertical padding. |
+| `.section--tabs` | Sets spacing for the tabs section. |
+| `.social-pills--center` | Centers the social pill row. |
+| `.section--pb-2` / `.section--pb-3` | Adds 2rem / 3rem bottom padding. |
+| `.section--py-2` | Adds 2rem vertical padding. |
+| `.section--page` | Adds page section padding: 2rem top and 4rem bottom. |
+| `.stack-md` / `.stack-sm` | Stacks children vertically with 0.75rem / 0.5rem gaps. |
+| `.has-tooltip` | Applies the pointer cursor to tooltip targets. |
+
+Prefer these and component classes for layout. Template inline styles may only set CSS custom properties, such as `style="--tab-accent: #379992"`; use classes for layout and presentation.
+
+### Scripts and analytics metadata
+
+Reusable browser code lives in `assets/js/*.js` and is loaded with deferred script tags. The only inline script is the pre-paint theme boot script in the `<head>`, which must run before the stylesheet to avoid a flash of the wrong theme. `_includes/google-analytics.html` emits `analytics-id` and `analytics-env` meta tags; analytics scripts read those values from the document.
+
+### Front-end tests
+
+The local Playwright suite lives in `_e2e/` and is not run in CI. Install and run it with:
+
+```sh
+npm --prefix _e2e install
+npx --prefix _e2e playwright install chromium
+npm --prefix _e2e run test
+npm --prefix _e2e run test:update
+```
+
+Screenshot baselines are local and platform-specific. Use `test:update` only when intentionally changing the expected appearance.
 
 ### Navigation Components
 
@@ -713,7 +752,7 @@ When updating a page to the new theme system, follow this structured 3-phase wor
 #### Phase 3: Typography & Theme Tokens (Independent)
 - **Objective:** Apply design system colors, fonts, and support light/dark themes
 - **Key Changes:**
-  1. Apply typography classes: Use `'Inter'` for body text, `'Space Mono'` for headers
+  1. Use Inter for body text and default h1–h6 headings; retain Space Mono only on components that explicitly assign it, and on code.
   2. Replace hardcoded colors with CSS variables: `var(--text)`, `var(--surface)`, `var(--muted)`
   3. Add hover effects: shadow enhancement + subtle transform (translateY -2px)
   4. Ensure all colors respect theme: Test in both light and dark modes
@@ -823,7 +862,7 @@ Use this checklist when updating pages to the new theme system:
 **Phase 3 Verification:**
 - [ ] All colors use CSS variables (`var(--text)`, `var(--surface)`, etc.)
 - [ ] No hardcoded hex, rgb, or named colors
-- [ ] Typography uses correct font families ('Inter' for body, 'Space Mono' for headers)
+- [ ] Typography uses Inter for body and default h1–h6 headings; component-level Space Mono styles remain intentional
 - [ ] Light theme rendering correct (test with theme toggle)
 - [ ] Dark theme rendering correct (default)
 - [ ] Hover effects present on interactive elements (0.2s transitions)

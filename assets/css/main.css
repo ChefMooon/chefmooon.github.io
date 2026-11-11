@@ -9,9 +9,15 @@
   --text: #e8ede9;
   --muted: #88978f;
   --green: #4ade80;
+  --green-rgb: 74, 222, 128;
+  --brand-discord: #5865F2;
+  --brand-bluesky: #4d97ff;
+  --brand-github: #A8AAAE;
+  --brand-modrinth: #1bd96a;
+  --brand-curseforge: #ff784d;
   --link: #6eb0f0;
   --grid-col: rgba(255,255,255,0.03);
-  --accent-colour: #4ade80;
+  --accent-colour: var(--green);
   --accent-base: #59db8d;
   --accent-fabric: #b47cf8;
   --accent-forge: #556c89;
@@ -25,6 +31,11 @@
   --text: #1a2420;
   --muted: #627870;
   --green: #4ade80;
+  --brand-discord: #5865F2;
+  --brand-bluesky: #4d97ff;
+  --brand-github: #A8AAAE;
+  --brand-modrinth: #1bd96a;
+  --brand-curseforge: #ff784d;
   --link: #0066cc;
   --grid-col: rgba(0,0,0,0.04);
   --accent-base: #59db8d;
@@ -160,6 +171,10 @@ body::before {
   color: var(--text);
   background: var(--surface2);
 }
+.nav-link:focus-visible, .nav-dropdown-trigger:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
 .nav-actions {
   display: flex;
   align-items: center;
@@ -191,6 +206,10 @@ body::before {
   background: var(--surface2);
 }
 .nav-dropdown-trigger[aria-expanded="true"] {
+  color: var(--text);
+  background: var(--surface2);
+}
+.nav-dropdown-trigger.active {
   color: var(--text);
   background: var(--surface2);
 }
@@ -398,12 +417,12 @@ body::before {
   display: flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.5rem 1rem;
+  padding: 0.625rem 1.125rem;
   border-radius: 6px;
-  border: 1.5px solid var(--pill-color);
-  background: transparent;
-  color: var(--pill-color);
-  font-size: 0.75rem;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8125rem;
   font-family: 'Space Mono', monospace;
   font-weight: 600;
   text-decoration: none;
@@ -413,9 +432,29 @@ body::before {
   transition: all 0.2s;
 }
 .social-pill:hover {
-  filter: brightness(1.2);
+  border-color: var(--green);
+  background: var(--surface2);
   transform: translateY(-2px);
 }
+.social-pill--brand {
+  border-color: var(--pill-color);
+  background: transparent;
+  color: var(--pill-color);
+}
+.social-pill--brand:hover {
+  border-color: var(--pill-color);
+  background: transparent;
+  filter: brightness(1.2);
+}
+.social-pill--static { opacity: 0.8; cursor: default; }
+
+/* ===============================
+   Section 8.5 — Mod tabs
+   =============================== */
+.mod-tabs { display:flex; justify-content:center; gap:1.5rem; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.mod-tab { padding:0.625rem 0.25rem; margin-bottom:-1px; border-bottom:2px solid transparent; color:var(--muted); font-family:'Space Mono', monospace; font-size:0.8125rem; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; text-decoration:none; transition:color .2s, border-color .2s; }
+.mod-tab:hover, .mod-tab.is-current { color:var(--text); border-bottom-color:var(--tab-accent, var(--green)); }
+.mod-tab:focus-visible { outline:2px solid var(--tab-accent, var(--green)); outline-offset:2px; }
 .social-icon {
   display: inline-block;
   width: 16px;
@@ -728,7 +767,7 @@ body::before {
 .wiki-version-selector:focus {
   outline: none;
   border-color: var(--green);
-  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
+  box-shadow: 0 0 0 2px rgba(var(--green-rgb), 0.2);
 }
 .wiki-version-selector:active {
   background: var(--surface2);
@@ -1122,9 +1161,9 @@ body::before {
   color: var(--text);
 }
 .roadmap-links .roadmap-pill:hover {
-  background: color-mix(in srgb, var(--pill-color) 18%, var(--surface2));
-  border-color: var(--pill-color);
-  color: color-mix(in srgb, var(--pill-color) 86%, var(--text));
+  background: var(--surface2);
+  border-color: var(--green);
+  color: var(--text);
   text-decoration: none;
 }
 .roadmap-links .roadmap-pill:focus-visible {
@@ -1147,6 +1186,110 @@ body::before {
     width: 100%;
     justify-content: center;
   }
+}
+
+/* ===============================
+   Section utilities
+   =============================== */
+.hero--compact {
+  padding-top: 2.5rem;
+  padding-bottom: 1.5rem;
+}
+.mod-page-title {
+  margin: 0 0 2.2rem;
+}
+.section--tabs {
+  padding: 1.5rem 0 0.5rem;
+}
+.section--pb-2 {
+  padding: 0 0 2rem;
+}
+.section--pb-3 {
+  padding: 0 0 3rem;
+}
+.section--py-2 {
+  padding: 2rem 0;
+}
+.section--page {
+  padding: 2rem 0 4rem;
+}
+.social-pills--center {
+  justify-content: center;
+}
+.stack-md,
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+}
+.stack-md {
+  gap: 0.75rem;
+}
+.stack-sm {
+  gap: 0.5rem;
+}
+.home-all-updates-link {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  margin-top: 0.5rem;
+  display: inline-block;
+}
+.updates-list--spaced {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.update-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.pagination-container--spaced {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.pagination-link {
+  text-decoration: none;
+  width: auto;
+}
+.pagination-link-label {
+  color: var(--green);
+}
+.pagination-current {
+  color: var(--muted);
+  font-family: 'Space Mono', monospace;
+}
+.mod-update-excerpt {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.version-selector-wrap {
+  text-align: center;
+  margin-top: 1rem;
+}
+.version-selector-container {
+  padding: 1rem;
+}
+.version-selector-label {
+  margin-right: 0.5rem;
+}
+.has-tooltip {
+  cursor: pointer;
+}
+.legal-policy-content {
+  padding: 2rem 1rem 4rem;
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.6;
 }
 
 .mod-changelog-list {
@@ -1210,7 +1353,7 @@ body::before {
 }
 
 .analytics-consent-modal[hidden] {
-  display: none !important;
+  display: none;
 }
 
 .analytics-consent-panel {
@@ -1319,7 +1462,7 @@ body.consent-modal-open {
 }
 
 /* ===============================
-   Section 12.5 — Recipe wiki UI
+   Section 12.6 — Recipe wiki UI
    =============================== */
 .tag-info {
   color: var(--green);
@@ -1390,7 +1533,7 @@ body.consent-modal-open {
 }
 
 .recipe-meta-panel {
-  display: block !important;
+  display: block;
 }
 
 .recipe-meta .recipe-info {
@@ -1553,8 +1696,8 @@ body.consent-modal-open {
 }
 
 .recipe-output-section {
-  justify-content: flex-start !important;
-  align-items: flex-start !important;
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
 .crafting-grid {
@@ -1634,7 +1777,7 @@ body.consent-modal-open {
 
 #recipe-search:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
+  box-shadow: 0 0 0 3px rgba(var(--green-rgb), 0.12);
 }
 
 #recipe-search::placeholder {
@@ -1700,8 +1843,8 @@ body.consent-modal-open {
 }
 
 .btn.primary {
-  background: rgba(74, 222, 128, 0.12);
-  border-color: rgba(74, 222, 128, 0.28);
+  background: rgba(var(--green-rgb), 0.12);
+  border-color: rgba(var(--green-rgb), 0.28);
   color: var(--green);
 }
 
@@ -1793,8 +1936,8 @@ body.consent-modal-open {
 }
 
 .chip.active-base {
-  background: rgba(74, 222, 128, 0.12);
-  border-color: rgba(74, 222, 128, 0.3);
+  background: rgba(var(--green-rgb), 0.12);
+  border-color: rgba(var(--green-rgb), 0.3);
   color: var(--accent-base);
 }
 
@@ -1833,7 +1976,7 @@ body.consent-modal-open {
 .chip:focus-visible,
 .filter-scroll:focus-visible,
 .btn:focus-visible {
-  outline: 2px solid rgba(74, 222, 128, 0.42);
+  outline: 2px solid rgba(var(--green-rgb), 0.42);
   outline-offset: 2px;
 }
 
@@ -1872,9 +2015,9 @@ body.consent-modal-open {
 }
 
 .tag-base {
-  background: rgba(74, 222, 128, 0.12);
+  background: rgba(var(--green-rgb), 0.12);
   color: var(--accent-base);
-  border: 1px solid rgba(74, 222, 128, 0.25);
+  border: 1px solid rgba(var(--green-rgb), 0.25);
 }
 
 .tag-fabric {
@@ -1902,8 +2045,8 @@ body.consent-modal-open {
 }
 
 .recipe-card.search-match {
-  border-color: rgba(74, 222, 128, 0.28);
-  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.12);
+  border-color: rgba(var(--green-rgb), 0.28);
+  box-shadow: 0 0 0 1px rgba(var(--green-rgb), 0.12);
 }
 
 .recipe-card.search-hidden {
@@ -1928,7 +2071,7 @@ body.consent-modal-open {
 }
 
 /* ===============================
-   Section 13 — Responsive
+   Section 13.1 — Responsive (wiki and mobile)
    =============================== */
 @media (max-width: 600px) {
   .update-card {
@@ -2113,7 +2256,7 @@ body.consent-modal-open {
 }
 
 /* ===============================
-   Section 7.5 — Mobile Navigation
+   Section 13.2 — Mobile navigation
    =============================== */
 .nav-hamburger {
   display: none;
@@ -2191,6 +2334,7 @@ body.consent-modal-open {
   transform: rotate(180deg);
 }
 .mobile-submenu {
+  display: none;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2228,10 +2372,15 @@ body.consent-modal-open {
   transform: rotate(180deg);
 }
 .mobile-mod-submenu {
+  display: none;
   list-style: none;
   margin: 0;
   padding: 0;
   background: var(--surface3);
+}
+.mobile-submenu.open,
+.mobile-mod-submenu.open {
+  display: block;
 }
 .mobile-mod-submenu li a {
   display: block;
@@ -2263,7 +2412,7 @@ body.consent-modal-open {
 }
 
 /* ===============================
-   Section 13 — Responsive
+   Section 13.3 — Responsive (navigation)
    =============================== */
 @media (max-width: 767px) {
   .nav-links {

@@ -1,0 +1,12 @@
+{
+  "name": "chefmooon-front-end-e2e",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "fuse.js": "^7.0.0"
+  }
+}

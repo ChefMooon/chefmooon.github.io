@@ -7,3 +7,6 @@ vendor
 .github/agents/
 .github/copilot-instructions.md
 test/html_reports/
+_e2e/node_modules/
+_e2e/test-results/
+_e2e/playwright-report/

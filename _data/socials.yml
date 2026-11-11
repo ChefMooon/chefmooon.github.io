@@ -2,7 +2,7 @@
   label: Discord
   url: https://discord.gg/mbuDBHHUws
   icon: ""
-  color: "#5865F2"
+  color: "var(--brand-discord)"
   pulse: true
 
 - id: bluesky
@@ -10,32 +10,31 @@
   url: https://bsky.app/profile/chefmooon.bsky.social
   icon: ""
   icon_svg: "bluesky.svg"
-  color: "#4d97ff"
+  color: "var(--brand-bluesky)"
 
 - id: github
   label: GitHub
   url: https://github.com/ChefMooon
   icon: ""
   icon_svg: "github.svg"
-  color: "#A8AAAE"
+  color: "var(--brand-github)"
 
 - id: modrinth
   label: Modrinth
   url: https://modrinth.com/user/ChefMooon
   icon: ""
   icon_svg: "modrinth.svg"
-  color: "#1bd96a"
+  color: "var(--brand-modrinth)"
 
 - id: curseforge
   label: CurseForge
   url: https://www.curseforge.com/members/chefmooon/projects
   icon: ""
   icon_svg: "curseforge.svg"
-  color: "#ff784d"
+  color: "var(--brand-curseforge)"
 
 - id: roadmap
   label: Roadmap
   url: /roadmap/
   icon: ""
   icon_svg: "roadmap.svg"
-  color: "#2dd4bf"
