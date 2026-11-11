@@ -38,6 +38,10 @@ bundle exec jekyll serve --config _config.yml,_config_debug.yml
 
 See the [documentation index](README.md) for wiki authoring, styling, translations, recipe validation, and maintenance scripts.
 
+### Stylesheet override
+
+The site's default layout loads [`assets/css/main.css`](../assets/css/main.css) for its styles. [`assets/css/style.scss`](../assets/css/style.scss) is an intentionally empty local override of the Minima remote theme's Sass entry point. It prevents Jekyll from compiling the theme's unused stylesheet and emitting its Sass deprecation warnings. A generated `style.css` may still exist, but the site's layout does not load it. Keep the override in place unless the site starts using Minima's stylesheet; make site styling changes in `main.css` instead. See the [styling guide](styling-guide.md) for conventions.
+
 ## Build and check the site
 
 Generate the site without starting a server:
