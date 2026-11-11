@@ -121,3 +121,55 @@ test('wiki version selector navigates to selected version', async ({ page }) => 
   await selector.selectOption(destination);
   await expect(page).toHaveURL(new RegExp(destination.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
 });
+
+
+for (const theme of ['dark', 'light']) {
+  for (const width of [1280, 375]) {
+    test(`recipe category jumps restore and navigate sections in ${theme} theme at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await prepare(page, { theme });
+      await page.goto('/frightsdelight/wiki/1.21.1/recipes.html');
+      const chips = page.locator('.chip');
+      const jumps = page.locator('.chip-jump');
+      expect(await jumps.count()).toBe(await chips.count());
+      expect(await jumps.count()).toBeGreaterThan(1);
+      for (const label of await jumps.evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')))) {
+        expect(label).toMatch(/^Jump to .+/);
+      }
+      const jump = jumps.last();
+      const slug = await jump.getAttribute('data-jump-section');
+      const chip = jump.locator('xpath=preceding-sibling::button');
+      const section = page.locator(`[id="section-${slug}"]`);
+      const heading = section.locator('h2');
+      const expectHeadingBelowNav = async target => {
+        await expect.poll(async () => {
+          const box = await target.boundingBox();
+          const nav = await page.locator('.site-nav-new').boundingBox();
+          return !!box && !!nav && box.y >= nav.y + nav.height && box.y < 800;
+        }).toBe(true);
+      };
+      await jump.click();
+      await expectHeadingBelowNav(heading);
+      await expect(chip).toHaveAttribute('aria-pressed', 'true');
+      await chip.click();
+      await expect(section).toHaveClass(/hidden/);
+      await expect(chip).toHaveAttribute('aria-pressed', 'false');
+      await jump.click();
+      await expect(section).not.toHaveClass(/hidden/);
+      await expect(chip).toHaveAttribute('aria-pressed', 'true');
+      await expectHeadingBelowNav(heading);
+      await jump.focus();
+      await page.keyboard.press('Enter');
+      await expectHeadingBelowNav(heading);
+      for (const platform of ['fabric', 'forge']) {
+        const loaderJump = page.locator(`.chip-jump[data-platform="${platform}"]`).first();
+        await expect(loaderJump).toHaveCount(1);
+        const loaderSlug = await loaderJump.getAttribute('data-jump-section');
+        await loaderJump.click();
+        const loaderHeading = page.locator(`[id="section-${loaderSlug}"] h2`);
+        await expectHeadingBelowNav(loaderHeading);
+      }
+    });
+  }
+}

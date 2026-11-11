@@ -1904,6 +1904,17 @@ body.consent-modal-open {
   padding-top: 0.625rem;
 }
 
+.chip-split {
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.chip-split:hover {
+  transform: translateY(-1px);
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
@@ -1932,7 +1943,6 @@ body.consent-modal-open {
 .chip:hover {
   color: var(--text);
   border-color: rgba(107, 124, 114, 0.48);
-  transform: translateY(-1px);
 }
 
 .chip.active-base {
@@ -1964,6 +1974,36 @@ body.consent-modal-open {
   background: rgba(255, 255, 255, 0.92);
 }
 
+.chip-split .chip {
+  border-right-width: 0;
+  border-radius: 20px 0 0 20px;
+}
+
+.chip-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 0 0.5rem;
+  border: 1px solid rgba(107, 124, 114, 0.28);
+  border-left: 1px solid rgba(107, 124, 114, 0.28);
+  border-radius: 0 20px 20px 0;
+  background: rgba(28, 34, 32, 0.82);
+  color: var(--muted);
+  cursor: pointer;
+  appearance: none;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.chip-jump svg { width: 14px; height: 14px; }
+[data-theme="light"] .chip-jump { background: rgba(237, 242, 239, 0.92); }
+.chip.active-base + .chip-jump { background: rgba(var(--green-rgb), 0.12); border-color: rgba(var(--green-rgb), 0.3); color: var(--accent-base); }
+.chip.active-fabric + .chip-jump { background: rgba(180, 124, 248, 0.12); border-color: rgba(180, 124, 248, 0.32); color: var(--accent-fabric); }
+.chip.active-forge + .chip-jump { background: rgba(248, 162, 74, 0.12); border-color: rgba(248, 162, 74, 0.32); color: var(--accent-neoforge); }
+.chip[aria-pressed='false'] + .chip-jump { background: rgba(21, 25, 24, 0.88); color: var(--muted); border-color: rgba(107, 124, 114, 0.2); }
+[data-theme="light"] .chip[aria-pressed='false'] + .chip-jump { background: rgba(255, 255, 255, 0.92); }
+.chip-split .chip-jump:hover { color: var(--text); border-color: rgba(107, 124, 114, 0.48); }
+
 .chip-dot {
   width: 6px;
   height: 6px;
@@ -1974,6 +2014,7 @@ body.consent-modal-open {
 }
 
 .chip:focus-visible,
+.chip-jump:focus-visible,
 .filter-scroll:focus-visible,
 .btn:focus-visible {
   outline: 2px solid rgba(var(--green-rgb), 0.42);
@@ -1989,6 +2030,7 @@ body.consent-modal-open {
 }
 
 .recipe-section {
+  scroll-margin-top: 6rem;
   margin-bottom: 1.5rem;
 }
 
@@ -2003,6 +2045,10 @@ body.consent-modal-open {
 
 .section-header h2 {
   margin: 0;
+}
+
+.recipe-section h2:focus {
+  outline: none;
 }
 
 .section-tag {
@@ -2149,6 +2195,7 @@ body.consent-modal-open {
     min-height: 32px;
     flex-shrink: 0;
   }
+  .chip-jump { min-height: 32px; }
   .filter-panel-note {
     font-size: 0.75rem;
   }
@@ -2236,6 +2283,7 @@ body.consent-modal-open {
     min-height: 28px;
     gap: 0.25rem;
   }
+  .chip-jump { min-height: 28px; }
   .crafting-grid {
     width: 126px;
     height: 126px;

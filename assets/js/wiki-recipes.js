@@ -200,6 +200,25 @@
             });
         }
 
+        function initializeJumpButtons() {
+            document.querySelectorAll('.chip-jump').forEach(button => {
+                button.addEventListener('click', function() {
+                    const slug = this.getAttribute('data-jump-section');
+                    if (!slug) return;
+                    if (sectionState[`section-${slug}`] === false) toggleSection(slug, true);
+                    const section = document.getElementById(`section-${slug}`);
+                    if (!section) return;
+                    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+                    const heading = section.querySelector('h2');
+                    if (heading) {
+                        heading.setAttribute('tabindex', '-1');
+                        heading.focus({ preventScroll: true });
+                    }
+                });
+            });
+        }
+
         // Add search input handler
         function initializeSearch() {
             const searchInput = document.getElementById('recipe-search');
@@ -234,6 +253,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             initializeSectionState();
             initializeChips();
+            initializeJumpButtons();
             initializeSearch();
             initializeClearSearchButton();
         });

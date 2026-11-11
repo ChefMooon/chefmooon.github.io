@@ -54,6 +54,7 @@ buttons:
 
 # Recipe wiki UI (used in recipe-info.html, recipe-list.html)
 recipe:
+  jump_to: "Jump to {category}"
   type: "Type"
   category: "Category"
   recipe_book_tab: "Recipe Book Tab"
