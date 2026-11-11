@@ -391,6 +391,10 @@ Screenshot baselines are local and platform-specific. Use `test:update` only whe
 .mobile-menu-link         /* Full width link item */
 ```
 
+#### Back to top
+
+The site-wide back-to-top button is rendered by `_includes/back-to-top.html` and controlled by `assets/js/back-to-top.js`. It appears after scrolling past 300px. Its colors use the theme tokens, it hides while `body` has the `consent-modal-open` class, and it sits at z-index 900.
+
 ### Hero Section
 
 ```html
