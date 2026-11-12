@@ -451,9 +451,10 @@ body::before {
 /* ===============================
    Section 8.5 — Mod tabs
    =============================== */
-.mod-tabs { display:flex; justify-content:center; gap:1.5rem; border-bottom:1px solid var(--border); flex-wrap:wrap; }
-.mod-tab { padding:0.625rem 0.25rem; margin-bottom:-1px; border-bottom:2px solid transparent; color:var(--muted); font-family:'Space Mono', monospace; font-size:0.8125rem; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; text-decoration:none; transition:color .2s, border-color .2s; }
+.mod-tabs { display:flex; justify-content:center; gap:0.75rem; border-bottom:1px solid color-mix(in srgb, var(--border) 55%, transparent); flex-wrap:wrap; }
+.mod-tab { padding:0.625rem 0.75rem; margin-bottom:-1px; border-bottom:2px solid transparent; color:var(--muted); font-family:'Space Mono', monospace; font-size:0.8125rem; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; text-decoration:none; transition:color .2s, border-color .2s, background-color .2s; }
 .mod-tab:hover, .mod-tab.is-current { color:var(--text); border-bottom-color:var(--tab-accent, var(--green)); }
+.mod-tab.is-current { background:color-mix(in srgb, var(--tab-accent, var(--green)) 8%, transparent); }
 .mod-tab:focus-visible { outline:2px solid var(--tab-accent, var(--green)); outline-offset:2px; }
 .social-icon {
   display: inline-block;
