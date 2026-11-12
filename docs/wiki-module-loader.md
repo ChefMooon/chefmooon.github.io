@@ -1,71 +1,38 @@
 # Wiki Module Loader
 
-This document explains what `_plugins/wiki_module_loader.rb` does and how wiki home pages consume modular markdown content.
+`_plugins/wiki_module_loader.rb` loads modular Markdown sections for pages using the `minecraft-mod/wiki/home` layout. It runs during Jekyll generation and stores rendered modules on `page.wiki_modules`.
 
-## Purpose
+## Content locations and precedence
 
-`wiki_module_loader.rb` loads shared wiki section content from markdown files so each mod wiki home page does not need duplicated prose across Minecraft versions.
+For a home page at `minecraft-mod/<mod>/wiki/<version>/home.md`, modules are stored in that mod's wiki root:
 
-It targets pages using layout `minecraft-mod/wiki/home`.
+- Shared module: `minecraft-mod/<mod>/wiki/<module>.md`
+- Version-specific override: `minecraft-mod/<mod>/wiki/<version>/<module>.md`
 
-## What It Loads
+When an ordered module exists in both locations, the version-specific file is used. Otherwise the shared file is used. A missing module is skipped. Modules are plain Markdown and may include Liquid; Liquid is rendered with the current site and page context before the layout converts the result to Markdown/HTML.
 
-For a page like:
-- `minecraft-mod/ubesdelight/wiki/1.21.1/home.md`
+## Choosing module order
 
-The plugin resolves modules from:
-1. `minecraft-mod/ubesdelight/wiki/1.21.1/{module}.md` (version override)
-2. `minecraft-mod/ubesdelight/wiki/{module}.md` (shared fallback)
+The loader uses the first non-empty array from these sources:
 
-Examples of module names:
-- `intro`
-- `features`
-- `effects`
-- `mod_integrations`
-- `development`
-- `compatibility`
-- `translation`
-- `links`
+1. `wiki_module_order` in the home page front matter.
+2. `section_order` in `_data/wiki_home/<mod_id>.yml` (legacy compatibility).
+3. Auto-discovery of Markdown files directly inside the mod's `wiki/` directory.
 
-## Module Order
+Auto-discovery excludes `home`, `recipes`, `item-details`, `block-details`, and `translations-overview`. It sorts known names in this preferred order: `intro`, `features`, `effects`, `mod_integrations`, `development`, `compatibility`, `translation`, `links`; remaining names follow alphabetically. Version-only override files are not discovered by themselves: their module ID must be in the selected order (or a shared file of that name must be discovered).
 
-Module order is resolved in this order:
-1. `page.wiki_module_order` in frontmatter (if present)
-2. Legacy order from `_data/wiki_home/{mod_id}.yml` (if present)
-3. Auto-discovery of module files in the mod wiki root, sorted with preferred defaults first
+Use an explicit non-empty order to control modules. To disable discovery for one page, set an order containing an ID with no corresponding shared or version-specific file, for example `wiki_module_order: [no-modules]`. An empty or absent array does not disable discovery; it falls through to the next source.
 
-## Build-Time Behavior
+## Layout behavior
 
-During site generation the plugin:
-1. Finds wiki home pages.
-2. Resolves module file path (override first, then shared).
-3. Reads module markdown.
-4. Renders Liquid in module content using current page/site context.
-5. Stores results in `page.wiki_modules`.
+The loader only sets `page.wiki_modules` when it finds at least one non-empty module. The home layout renders those modules in order and marks version overrides in the rendered section. When modules exist, the legacy `wiki_home` section renderer and its data-driven announcement blocks are skipped. Per-page `wiki_top_note` and `wiki_bottom_note` still render.
 
-Each entry in `page.wiki_modules` includes:
-- `id`
-- `path`
-- `is_override`
-- `content`
+When no modules are found, `_layouts/minecraft-mod/wiki/home.html` uses the legacy data-driven sections if `site.data.wiki_home[mod_id].section_order` is present; otherwise it renders the `home.md` body. This permits gradual migration. The layout also renders its standard introductory paragraph in either mode.
 
-## How Layout Uses It
+## Reserved names and errors
 
-`_layouts/minecraft-mod/wiki/home.html` checks `page.wiki_modules` and renders each module as markdown.
+Reserved filenames are excluded only from auto-discovery; an explicitly ordered reserved name can still be read as a module if a matching module file exists. If Liquid rendering fails, the plugin logs a warning and uses the raw Markdown as fallback.
 
-If no modules are found, the layout can still fall back to existing page content behavior.
+## Related guidance
 
-## Reserved Filenames
-
-The plugin ignores these base names when auto-discovering modules:
-- `home`
-- `recipes`
-- `item-details`
-- `block-details`
-- `translations-overview`
-
-## Notes
-
-- The plugin is intentionally separate from `recipe_generator.rb` to keep concerns isolated.
-- Liquid rendering errors are logged and the raw markdown is used as fallback.
-- This system supports per-version wiki customization without duplicating shared sections.
+See [Wiki Home System](wiki-home-system.md) for authoring examples and the legacy renderer's data structure. See [Wiki Version Scaffolder](wiki-version-scaffolder.md) for creating new version route pages.

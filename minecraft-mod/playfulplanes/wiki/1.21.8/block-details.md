@@ -6,5 +6,3 @@ mod_id: playfulplanes
 minecraft_version: 1.21.8
 permalink: /playfulplanes/wiki/1.21.8/block-details
 ---
-
-No Blocks currently added by this mod.
