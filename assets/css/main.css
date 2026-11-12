@@ -2549,7 +2549,7 @@ body.consent-modal-open {
   place-items: center;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: 12px;
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   color: var(--muted);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
