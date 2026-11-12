@@ -438,13 +438,10 @@ body::before {
 }
 .social-pill--brand {
   border-color: var(--pill-color);
-  background: transparent;
   color: var(--pill-color);
 }
 .social-pill--brand:hover {
   border-color: var(--pill-color);
-  background: transparent;
-  filter: brightness(1.2);
 }
 .social-pill--static { opacity: 0.8; cursor: default; }
 
