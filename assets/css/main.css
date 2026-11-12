@@ -51,6 +51,12 @@
 html {
   background: var(--bg);
   color: var(--text);
+  scrollbar-gutter: stable;
+}
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
 }
 body {
   font-family: 'Inter', sans-serif;
