@@ -83,6 +83,7 @@ exclude:
   - AGENTS.md
   - README.md
   - docs/
+  - lib/recipe_generator/README.md
 
 # exclude:
 #   - .sass-cache/
