@@ -6,6 +6,8 @@ project information, roadmaps, changelogs, and links to external mod platforms.
 
 > **AI disclosure:** This software was built with AI assistance under human design and review. Found a problem? Please report it.
 
+![ChefMooon's Hub home page](docs/images/home-light.png)
+
 ## Explore the site
 
 - Mod pages include individual changelogs and roadmaps, with dated release posts.
