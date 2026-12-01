@@ -80,7 +80,9 @@ debug: false
 # their entries' file path in the `include:` list.
 #
 exclude:
-  - docs/images/
+  - AGENTS.md
+  - README.md
+  - docs/
 
 # exclude:
 #   - .sass-cache/
