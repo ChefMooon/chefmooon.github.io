@@ -76,3 +76,5 @@ Guide to the Recipe Validation System in the recipe generator plugin. Explains h
 - [Wiki Modular Content](../minecraft-mod/)
 - [Wiki Layouts](../_layouts/minecraft-mod/wiki/)
 - [Wiki Module Loader](wiki-module-loader.md)
+
+- [README screenshots](readme-screenshots.md)

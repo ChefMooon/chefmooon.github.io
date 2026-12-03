@@ -45,7 +45,7 @@ Playwright can reuse a server on port 4000; ensure it is the intended site.
 Restart Jekyll after changing `_config.yml` or Ruby plugin code. Choose checks
 appropriate to the change and report what was not run.
 
-`npm --prefix _e2e run capture:readme-screenshots` regenerates the README images; run it after a visible UI change.
+`npm --prefix _e2e run capture:readme-screenshots` regenerates the light and dark pair used by the README picture block; run it after a visible UI change.
 
 ## Content and data conventions
 
