@@ -28,7 +28,9 @@ Visit [ChefMooon's Hub](https://chefmooon.github.io/).
   Structured data in `_data/` supplies mod metadata, recipes, translations, and
   release information. Browser scripts support site interactions.
 
-## Development
+## Getting started
+
+**To run locally:**
 
 The deployment workflow uses Ruby 3.3.3; `Gemfile.lock` records Bundler 2.6.2.
 Install Git, Ruby, Bundler, and the native build tools needed by your Ruby gems
@@ -48,7 +50,7 @@ bundle exec jekyll serve
 Open [http://localhost:4000](http://localhost:4000). Stop the server with Ctrl+C.
 Restart it after changing `_config.yml` or Ruby plugin code.
 
-### Tests and checks
+## Development
 
 | Command | What it covers | When to run |
 | --- | --- | --- |
