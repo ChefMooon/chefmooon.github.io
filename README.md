@@ -3,6 +3,7 @@
 ChefMooon's Hub is a Jekyll website for exploring ChefMooon's Minecraft mods,
 reading their release updates, and using their wikis. Mod pages bring together
 project information, roadmaps, changelogs, and links to external mod platforms.
+Visit [ChefMooon's Hub](https://chefmooon.github.io/).
 
 > **AI disclosure:** This software was built with AI assistance under human design and review. Found a problem? Please report it.
 
@@ -49,16 +50,15 @@ Restart it after changing `_config.yml` or Ruby plugin code.
 
 ### Tests and checks
 
-| Purpose | Command |
-| --- | --- |
-| Build the site into `_site/` | `bundle exec jekyll build` |
-| Check generated internal links after building | `bundle exec htmlproofer ./_site --assume-extension --disable-external` |
-| Run recipe fixture and edge-case tests | `ruby _tests/recipe_generator_test.rb` |
-| Validate discovered recipe data | `ruby _tests/recipe_generator_discovery_test.rb` |
-| Run the optional Ruby test runner | `ruby run_tests.rb` |
-| Install browser test dependencies | `npm --prefix _e2e ci` |
-| Install the Playwright browser | `npx --prefix _e2e playwright install chromium` |
-| Run browser tests | `npm --prefix _e2e run test` |
+| Command | What it covers | When to run |
+| --- | --- | --- |
+| `bundle exec jekyll serve` | Local site preview | While developing |
+| `bundle exec jekyll build` | Build the site into `_site/` | Before checking generated output |
+| `bundle exec htmlproofer ./_site --assume-extension --disable-external` | Generated internal links | After building |
+| `ruby run_tests.rb` | Recipe fixture, edge-case, and discovery tests | After recipe changes |
+| `npm --prefix _e2e run test` | Browser tests | After browser-facing changes |
+
+See the [full command list](docs/local-development.md#commands) for individual test and setup commands.
 
 The Ruby tests need Minitest installed separately; `run_tests.rb` also needs
 `minitest-reporters`. Run them outside `bundle exec`, as described in the local

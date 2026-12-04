@@ -42,6 +42,15 @@ See the [documentation index](README.md) for wiki authoring, styling, translatio
 
 The site's default layout loads [`assets/css/main.css`](../assets/css/main.css) for its styles. [`assets/css/style.scss`](../assets/css/style.scss) is an intentionally empty local override of the Minima remote theme's Sass entry point. It prevents Jekyll from compiling the theme's unused stylesheet and emitting its Sass deprecation warnings. A generated `style.css` may still exist, but the site's layout does not load it. Keep the override in place unless the site starts using Minima's stylesheet; make site styling changes in `main.css` instead. See the [styling guide](styling-guide.md) for conventions.
 
+## Commands
+
+| Purpose | Command |
+| --- | --- |
+| Run recipe fixture and edge-case tests | `ruby _tests/recipe_generator_test.rb` |
+| Validate discovered recipe data | `ruby _tests/recipe_generator_discovery_test.rb` |
+| Install browser test dependencies | `npm --prefix _e2e ci` |
+| Install the Playwright browser | `npx --prefix _e2e playwright install chromium` |
+
 ## Build and check the site
 
 Generate the site without starting a server:
