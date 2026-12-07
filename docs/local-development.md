@@ -93,7 +93,7 @@ Playwright starts Jekyll on `http://127.0.0.1:4000` if a server is not already a
 
 ## Deployment and troubleshooting
 
-- Pushes to `main`, or a manual run of **Deploy Jekyll site to Pages**, build and deploy through [GitHub Actions](../.github/workflows/jekyll.yml). The workflow builds with `JEKYLL_ENV=production` and a Pages-provided base path. A successful local preview does not itself publish the site.
+- Pushes to `main`, or a manual run of **Deploy Jekyll site to Pages**, build and deploy through [GitHub Actions](../.github/workflows/jekyll.yml). The workflow builds with `JEKYLL_ENV=production` and a Pages-provided base path. A successful local preview does not itself publish the site. Work on `dev`; agents must not push, merge to `main`, or tag without explicit owner instruction. Follow [release-site](../.github/skills/release-site/SKILL.md) for intentional releases.
 - If `bundle install` fails while compiling a gem, check that Ruby's native build tools are installed and that your Ruby version matches the workflow. If a gem or theme cannot be fetched, check network access to RubyGems and GitHub.
 - If a change does not appear, check the terminal for build errors, refresh the browser, and restart Jekyll for configuration or plugin changes. Run `bundle exec jekyll clean` followed by `bundle exec jekyll serve` if stale generated output or cache is suspected.
 - If Playwright cannot find Chromium, rerun the browser installation command. If screenshot comparisons fail across platforms, inspect the generated differences and the platform-specific baselines before updating them.

@@ -43,8 +43,8 @@ External link checking is disabled (`--disable-external`) for the following reas
 
 If you need to validate external links (e.g., for a specific audit), you can run:
 
-```bash
-bundle exec htmlproofer ./_site --assume-extension
+```powershell
+bundle exec htmlproofer ./_site --assume-extension=.html --root-dir (Resolve-Path _site).Path
 ```
 
 **Note:** This will likely fail on transient network issues. Use with caution.
