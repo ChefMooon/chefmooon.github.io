@@ -11,4 +11,6 @@ Browsing the site on a narrow screen should be easier now. Wide tables and long 
 
 I have also tidied up the [Frights Delight wiki](/frightsdelight/wiki/1.21.1/home.html), removed empty links from its block details, and moved the mod's item images onto the site. The author name in the footer now links to my GitHub profile.
 
+The footer and release posts now also show the site version.
+
 If you notice a problem, please [report it on GitHub](https://github.com/ChefMooon/chefmooon.github.io/issues).

@@ -2,6 +2,10 @@
 
 ## 2026-12-08
 
+### Added
+
+- Added the site version to the footer and release posts.
+
 ### Changed
 
 - Updated release, test and validation guides to match the site's code.
