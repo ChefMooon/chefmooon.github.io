@@ -9,7 +9,7 @@
     <div class="wrapper">
         <div class="footer-content">
             <p class="footer-text">
-                {{ t.footer.built_by }} <a class="footer-link">{{ site.title | split: "'" | first | strip }}</a> · 
+                {{ t.footer.built_by }} <a href="https://github.com/ChefMooon" target="_blank" class="footer-link">{{ site.title | split: "'" | first | strip }}</a> ·
                 {{ t.footer.hosted_on }} <a href="https://github.com/ChefMooon/chefmooon.github.io" target="_blank" class="footer-link">GitHub</a> Pages
                 {%- assign social_ids = "discord,modrinth,curseforge" | split: "," -%}
                 · <button type="button" class="footer-link footer-link-button" data-open-consent-modal>{{ t.footer.privacy_preferences }}</button>
