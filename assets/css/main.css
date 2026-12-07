@@ -1085,6 +1085,22 @@ body::before {
   display: table;
   max-width: 100%;
 }
+@media (max-width: 600px) {
+  .post-content table {
+    display: block;
+    overflow-x: auto;
+    overflow-wrap: normal;
+  }
+
+  .post-content table:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+
+  .post-content {
+    overflow-wrap: anywhere;
+  }
+}
 .post-content th {
   padding: 0.75rem 1rem;
   text-align: left;
