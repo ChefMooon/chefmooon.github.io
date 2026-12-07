@@ -23,11 +23,11 @@ Rolling Pins come in 5 tiers, each offering varying durability. They are crafted
 
 ### Usage
 
-Rolling Pins are primarily used for crafting. However, if options are limited it can be used as a weapon. It does very little damage but has increased knockback. 
+Rolling Pins are primarily used for crafting. However, if options are limited it can be used as a weapon. It does very little damage but has increased knockback.
 
 ### Food Preparation
 
-When combined with a Baking Mat, Rolling Pins allow players to combine up to 9 items with the chance of 1 or more outputs. 
+When combined with a Baking Mat, Rolling Pins allow players to combine up to 9 items with the chance of 1 or more outputs.
 
 ### Enchanting
 

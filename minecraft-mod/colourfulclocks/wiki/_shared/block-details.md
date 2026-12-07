@@ -39,7 +39,7 @@ The Trunk is the central section of the Bornholm Grandfather Clock. When a Pendu
 **Customization Options**
 - **Pendulum**: The material of the Pocket Watch defines the pendulum's appearance and swing speed. Available materials:
 Iron, Copper, Exposed Copper, Weathered Copper, Oxidized Copper, Gold, Diamond, Netherite, Quartz, Amethyst, Lapis Lazuli, Redstone, Emerald
-- **Glass Door**: right-click with a glass pane of any colour to change 
+- **Glass Door**: right-click with a glass pane of any colour to change
 
 **Swing Speed**
 - **Full Speed**: Iron, Copper (All versions)

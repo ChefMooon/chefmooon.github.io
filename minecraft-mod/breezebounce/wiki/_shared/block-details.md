@@ -37,4 +37,4 @@ A functional block that keeps a group of connected Bounce Blocks ‘Inflated’ 
 
 **Redstone**
 
-When receiving a Redstone signal the block will stop ‘Inflation’. Additionally, A Comparator signal can be obtained from this block. When storage is full it will emit a max signal strength. 
+When receiving a Redstone signal the block will stop ‘Inflation’. Additionally, A Comparator signal can be obtained from this block. When storage is full it will emit a max signal strength.
