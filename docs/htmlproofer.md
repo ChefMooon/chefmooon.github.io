@@ -19,7 +19,7 @@ bundle install
 ### Standard Command
 
 ```bash
-bundle exec htmlproofer ./_site --assume-extension --disable-external
+bundle exec htmlproofer ./_site --assume-extension=.html --disable-external --root-dir (Resolve-Path _site).Path
 ```
 
 ### Command Explanation

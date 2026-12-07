@@ -4,7 +4,7 @@ ChefMooon's Hub is a Jekyll static site. Jekyll combines Markdown pages, Liquid 
 
 ## Prerequisites
 
-- Git and Ruby with Bundler. The GitHub Pages workflow uses Ruby **3.3.3**; the lockfile records Bundler **2.6.2**. On Windows, use a Ruby installation with the development tools needed to compile native gems (such as RubyInstaller with Devkit).
+- Git and Ruby with Bundler. The GitHub Pages workflow uses Ruby **3.3**; the lockfile records Bundler **2.6.2**. On Windows, use a Ruby installation with the development tools needed to compile native gems (such as RubyInstaller with Devkit).
 - Internet access for the initial gem installation: the Gemfile includes the Minima theme from GitHub, and the site also uses a remote theme.
 - Node.js and npm only if you want to run the Playwright browser tests. The Node dependencies live in `_e2e`, not at the repository root.
 
@@ -62,7 +62,7 @@ bundle exec jekyll build
 The output goes to `_site/`. To check generated internal links, build first and then run:
 
 ```sh
-bundle exec htmlproofer ./_site --assume-extension --disable-external
+bundle exec htmlproofer ./_site --assume-extension=.html --disable-external --root-dir (Resolve-Path _site).Path
 ```
 
 External links are intentionally excluded from this check; see the [HTMLProofer guide](htmlproofer.md) for details.

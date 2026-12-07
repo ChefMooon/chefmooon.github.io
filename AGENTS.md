@@ -22,7 +22,7 @@ versioned and `mono_wiki` content and multiple Minecraft loaders.
 ## Development and validation
 
 Run commands from the repository root unless stated otherwise. The Pages workflow
-uses Ruby 3.3.3; the lockfile records Bundler 2.6.2. Install Ruby build tools on
+uses Ruby 3.3; the lockfile records Bundler 2.6.2. Install Ruby build tools on
 Windows, and use Node.js and npm for browser tests. Theme installation needs network
 access. See [local development](docs/local-development.md) for details.
 
@@ -30,7 +30,7 @@ access. See [local development](docs/local-development.md) for details.
 bundle install
 bundle exec jekyll serve
 bundle exec jekyll build
-bundle exec htmlproofer ./_site --assume-extension --disable-external
+bundle exec htmlproofer ./_site --assume-extension=.html --disable-external --root-dir (Resolve-Path _site).Path
 ruby _tests/recipe_generator_test.rb
 ruby _tests/recipe_generator_discovery_test.rb
 ruby run_tests.rb
