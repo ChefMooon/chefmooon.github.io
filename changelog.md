@@ -1,5 +1,19 @@
 # Site changelog
 
+## 2026-12-08
+
+### Changed
+
+- Updated release, test and validation guides to match the site's code.
+
+### Fixed
+
+- Linked the footer author name to the GitHub profile.
+- Removed empty links from Frights Delight block details.
+- Kept wide tables and long text within narrow screens.
+- Kept mobile mod tabs on one row.
+- Hosted Frights Delight item images on the site itself.
+
 ## 2026-12-07
 
 ### Added
