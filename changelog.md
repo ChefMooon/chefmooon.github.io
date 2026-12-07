@@ -1,5 +1,15 @@
-### 1.0.0
-    - Initial release coming soon!
+# Site changelog
 
-### Known Issue's
-- Shaped Crafting Recipes do not add the ingredient count properly.
+Record site releases by date, newest first. Use applicable sections only:
+
+```markdown
+## YYYY-MM-DD
+
+### Added
+
+### Changed
+
+### Fixed
+
+### Removed
+```

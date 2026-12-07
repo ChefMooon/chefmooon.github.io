@@ -1,0 +1,25 @@
+---
+name: release-site
+description: Prepare and verify an intentional dated site release.
+---
+
+# Release the site
+
+Use this checklist for an explicit site release request. Routine mod content updates retain their existing authorized publishing flow. Site releases have dates, not versions, tags, or GitHub releases.
+
+1. Work on `dev`. Identify the last successful Pages deployment SHA from the Actions run and github-pages deployment, and record the candidate SHA with `git rev-parse HEAD`. Fetch current refs with `git fetch origin`, compare `git log --oneline origin/main..HEAD` and `git diff --stat origin/main...HEAD`, and review the full deployment diff with `git diff origin/main...HEAD`. Reconcile production and branch history with the previous announcement. Stop if the production base is unresolved or has changed without reconciliation, or if scope or owner-approved date is unclear.
+2. Add an approved dated entry to `changelog.md`, using applicable Added, Changed, Fixed and Removed sections. For substantial reader-facing changes use the `changelog-to-site-post` skill. Record the final candidate SHA after all preparation.
+3. Run the following from the repository root (PowerShell):
+
+   ```powershell
+   $env:JEKYLL_ENV = 'production'
+   bundle exec jekyll build --baseurl=
+   bundle exec htmlproofer ./_site --assume-extension --disable-external
+   ruby run_tests.rb
+   npm --prefix _e2e run test
+   ```
+
+   Install documented dependencies if needed. Inspect build, recipe and wiki warnings. Select additional focused content checks for the scope, review whitespace with `git diff --check`, and inspect any snapshot differences. Verify the announcement on Home, All Updates, its direct route and sitemap; check a mod changelog and representative affected pages. Manually check relevant desktop/mobile and light/dark interactions. After visible UI changes run `npm --prefix _e2e run capture:readme-screenshots` and inspect both images. Stop on failing checks; report warnings and any unverified checks.
+4. Present the exact candidate SHA, full deployment scope, approved date, public copy, checks and outstanding issues to the owner. Pushing or merging to `main` is go-live: stop until the owner explicitly authorizes it. Prefer a reviewed dev-to-main PR. Recheck production base and final merge SHA; use the automatic Pages run. Manual dispatch is only for an explicitly authorized production rebuild of an identified main ref.
+5. Verify both the Actions run and github-pages deployment succeeded for the exact final SHA. Check the live homepage, All Updates, article, representative wiki/recipe route and mod changelog. Record the date, SHA, run, deployment, URLs and results. A pending run or cached page is not proof of deployment.
+6. If deployment fails, check whether the last healthy SHA still serves and diagnose before retrying. For a bad deployment, obtain owner authorization for a revert of the merge or offending commits through main, preserving later valid changes. Verify the successful revert SHA, deployment and restored routes; prepare a narrow corrective change through the same gate if needed.
