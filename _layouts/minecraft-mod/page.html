@@ -12,35 +12,35 @@ layout: minecraft-mod/base
 
 <article class="post">
 
-    <section class="hero" style="padding-top: 2.5rem; padding-bottom: 1.5rem;">
+    <section class="hero hero--compact">
         <div class="container">
             <header class="minecraft-mod-header">
                 <div class="mod-icon">
                     {% if mod_info.icon %}<img src="{{ mod_info.icon | relative_url }}" alt="{{ mod_info.title }} icon">{% else %}{{ mod_info.icon_placeholder }}{% endif %}
                 </div>
-                <h1 class="hero-title" style="margin: 0 0 2.2rem;">{{ mod_info.title }}</h1>
+                <h1 class="hero-title mod-page-title">{{ mod_info.title }}</h1>
             </header>
 
             <nav aria-label="{{ mod_info.title | escape }} external links">
-                <div class="social-pills" style="justify-content: center;">
+                <div class="social-pills social-pills--center">
                     {%- if mod_info.url_modrinth -%}
-                        <a class="social-pill" href="{{ mod_info.url_modrinth }}" target="_blank" rel="noopener" style="--pill-color: {{ modrinth_social.color }}">{% if modrinth_social.icon_svg %}{% svg_icon modrinth_social.icon_svg %}{% elsif modrinth_social.icon %}{{ modrinth_social.icon }}{% endif %} {{ modrinth_social.label }}</a>
+                        {% include pill.html href=mod_info.url_modrinth label=modrinth_social.label icon_svg=modrinth_social.icon_svg icon=modrinth_social.icon color=modrinth_social.color external=true %}
                     {%- endif -%}
                     {%- if mod_info.url_curseforge -%}
-                        <a class="social-pill" href="{{ mod_info.url_curseforge }}" target="_blank" rel="noopener" style="--pill-color: {{ curseforge_social.color }}">{% if curseforge_social.icon_svg %}{% svg_icon curseforge_social.icon_svg %}{% elsif curseforge_social.icon %}{{ curseforge_social.icon }}{% endif %} {{ curseforge_social.label }}</a>
+                        {% include pill.html href=mod_info.url_curseforge label=curseforge_social.label icon_svg=curseforge_social.icon_svg icon=curseforge_social.icon color=curseforge_social.color external=true %}
                     {%- endif -%}
                     {%- if mod_info.source -%}
-                        <a class="social-pill" href="{{ mod_info.source }}" target="_blank" rel="noopener" style="--pill-color: {{ source_button.color }}">{% if source_button.icon_svg %}{% svg_icon source_button.icon_svg %}{% elsif source_button.icon %}{{ source_button.icon }}{% endif %} {{ source_button.label }}</a>
+                        {% include pill.html href=mod_info.source label=source_button.label icon_svg=source_button.icon_svg icon=source_button.icon external=true %}
                     {%- endif -%}
                     {%- if mod_info.issues -%}
-                        <a class="social-pill" href="{{ mod_info.issues }}" target="_blank" rel="noopener" style="--pill-color: {{ issues_button.color }}">{% if issues_button.icon_svg %}{% svg_icon issues_button.icon_svg %}{% elsif issues_button.icon %}{{ issues_button.icon }}{% endif %} {{ issues_button.label }}</a>
+                        {% include pill.html href=mod_info.issues label=issues_button.label icon_svg=issues_button.icon_svg icon=issues_button.icon external=true %}
                     {%- endif -%}
                 </div>
             </nav>
         </div>
     </section>
 
-    <section style="padding: 0 0 2rem;">
+    <section class="section--pb-2">
         <div class="container">
             <div class="post-content">
                 {{ content }}
@@ -57,10 +57,10 @@ layout: minecraft-mod/base
     {%- assign filtered_posts = posts | where: "mod_id", page.mod_id -%}
 
     {%- if filtered_posts.size > 0 -%}
-        <section style="padding: 0 0 3rem;">
+        <section class="section--pb-3">
             <div class="container">
                 <h2 class="section-heading">{{ t.nav.updates }}</h2>
-                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <div class="stack-sm">
                     {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
                     {%- for post in filtered_posts -%}
                         <a class="update-card" href="{{ post.url | relative_url }}">
@@ -71,7 +71,7 @@ layout: minecraft-mod/base
                                     {%- if post.title -%}{{ post.title | escape }}{% endif -%}
                                 </div>
                                 {%- if site.show_excerpts and post.excerpt -%}
-                                    <div style="font-size: 0.8125rem; color: var(--muted); margin-top: 0.25rem;">{{ post.excerpt | strip_html | truncate: 140 }}</div>
+                                    <div class="mod-update-excerpt">{{ post.excerpt | strip_html | truncate: 140 }}</div>
                                 {%- endif -%}
                             </div>
                             <span class="update-card-arrow">&rarr;</span>
@@ -82,15 +82,15 @@ layout: minecraft-mod/base
         </section>
 
         {% if site.paginate %}
-            <section style="padding: 0 0 2rem;">
+            <section class="section--pb-2">
                 <div class="container">
                     <div class="social-pills">
                         {%- if paginator.previous_page %}
-                            <a class="social-pill" href="{{ paginator.previous_page_path | relative_url }}" style="--pill-color: {{ mod_info.accent_colour | default: 'var(--green)' }}">Previous {{ paginator.previous_page }}</a>
+                            {% capture previous_label %}Previous {{ paginator.previous_page }}{% endcapture %}{% include pill.html href=paginator.previous_page_path label=previous_label %}
                         {%- endif %}
-                        <span class="social-pill" style="--pill-color: {{ mod_info.accent_colour | default: 'var(--green)' }}; opacity: 0.8; cursor: default;">Page {{ paginator.page }}</span>
+                        {% capture page_label %}Page {{ paginator.page }}{% endcapture %}{% include pill.html label=page_label as_span=true %}
                         {%- if paginator.next_page %}
-                            <a class="social-pill" href="{{ paginator.next_page_path | relative_url }}" style="--pill-color: {{ mod_info.accent_colour | default: 'var(--green)' }}">Next {{ paginator.next_page }}</a>
+                            {% capture next_label %}Next {{ paginator.next_page }}{% endcapture %}{% include pill.html href=paginator.next_page_path label=next_label %}
                         {%- endif %}
                     </div>
                 </div>

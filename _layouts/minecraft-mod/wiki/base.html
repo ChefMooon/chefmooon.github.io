@@ -11,7 +11,7 @@ layout: minecraft-mod/base
 {%- assign block_details_button = site.data.mod_buttons | where: "id", "block_details" | first -%}
 {%- assign recipes_button = site.data.mod_buttons | where: "id", "recipes" | first -%}
 
-<section class="hero" style="padding-top: 2.5rem; padding-bottom: 1.5rem;">
+<section class="hero hero--compact">
     <div class="container">
         <header class="minecraft-mod-header">
             <h1 class="hero-title">{{ mod_info.title | escape }} Wiki</h1>
@@ -19,23 +19,31 @@ layout: minecraft-mod/base
     </div>
 </section>
 
-<section style="padding: 1.5rem 0 0.5rem;">
+<section class="section--tabs">
     <div class="container">
         <nav aria-label="{{ mod_info.title | escape }} wiki navigation">
-            <div class="social-pills" style="justify-content: center;">
-                <a class="social-pill" href="{{ page.mod_id | relative_url }}/wiki/{{ page.minecraft_version | escape }}/home.html" style="--pill-color: {{ wiki_home_button.color }}">{{ wiki_home_button.icon }} {{ t.buttons.wiki_home | default: wiki_home_button.label }}</a>
-                <a class="social-pill" href="{{ page.mod_id | relative_url }}/wiki/{{ page.minecraft_version | escape }}/item-details.html" style="--pill-color: {{ item_details_button.color }}">{{ item_details_button.icon }} {{ t.buttons.item_details | default: item_details_button.label }}</a>
-                <a class="social-pill" href="{{ page.mod_id | relative_url }}/wiki/{{ page.minecraft_version | escape }}/block-details.html" style="--pill-color: {{ block_details_button.color }}">{{ block_details_button.icon }} {{ t.buttons.block_details | default: block_details_button.label }}</a>
-                <a class="social-pill" href="{{ page.mod_id | relative_url }}/wiki/{{ page.minecraft_version | escape }}/recipes.html" style="--pill-color: {{ recipes_button.color }}">{{ recipes_button.icon }} {{ t.buttons.recipes | default: recipes_button.label }}</a>
+            <div class="social-pills social-pills--center">
+                {%- capture wiki_home_href -%}{{ page.mod_id | relative_url }}/wiki/{{ page.minecraft_version | escape }}/home.html{%- endcapture -%}
+                {%- capture item_details_href -%}{{ page.mod_id | relative_url }}/wiki/{{ page.minecraft_version | escape }}/item-details.html{%- endcapture -%}
+                {%- capture block_details_href -%}{{ page.mod_id | relative_url }}/wiki/{{ page.minecraft_version | escape }}/block-details.html{%- endcapture -%}
+                {%- capture recipes_href -%}{{ page.mod_id | relative_url }}/wiki/{{ page.minecraft_version | escape }}/recipes.html{%- endcapture -%}
+                {%- assign wiki_home_label = t.buttons.wiki_home | default: wiki_home_button.label -%}
+                {%- assign item_details_label = t.buttons.item_details | default: item_details_button.label -%}
+                {%- assign block_details_label = t.buttons.block_details | default: block_details_button.label -%}
+                {%- assign recipes_label = t.buttons.recipes | default: recipes_button.label -%}
+                {% include pill.html href=wiki_home_href label=wiki_home_label icon=wiki_home_button.icon %}
+                {% include pill.html href=item_details_href label=item_details_label icon=item_details_button.icon %}
+                {% include pill.html href=block_details_href label=block_details_label icon=block_details_button.icon %}
+                {% include pill.html href=recipes_href label=recipes_label icon=recipes_button.icon %}
             </div>
         </nav>
     </div>
 </section>
 
-<div class="wrapper" style="text-align: center; margin-top: 1rem;">
+<div class="wrapper version-selector-wrap">
     {%- if versions.size > 1 -%}
-        <div style="padding: 1rem;">
-            <label for="wiki-version-selector" style="margin-right: 0.5rem;">{{ t.layout.minecraft_version }}:</label>
+        <div class="version-selector-container">
+            <label for="wiki-version-selector" class="version-selector-label">{{ t.layout.minecraft_version }}:</label>
             <select id="wiki-version-selector" class="wiki-version-selector">
                 {%- for version in versions -%}
                 {%- assign page_name = page.name | split: "." | first -%}
@@ -43,27 +51,10 @@ layout: minecraft-mod/base
                 {%- endfor -%}
             </select>
         </div>
-        <script>
-            document.getElementById('wiki-version-selector').addEventListener('change', function() {
-                window.location.href = this.value;
-            });
-        </script>
     {%- endif -%}
 </div>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-  const wikiVersionToggles = document.querySelectorAll('.wiki-version-toggle');
-
-  wikiVersionToggles.forEach(toggle => {
-    toggle.addEventListener('click', function(event) {
-      event.preventDefault();
-      const parentDropdown = this.parentElement;
-      parentDropdown.classList.toggle('active');
-    });
-  });
-});
-</script>
+<script defer src="{{ '/assets/js/wiki-base.js' | relative_url }}"></script>
 
 <div class="container wiki-content-wrap">
 {{ content }}

@@ -1,241 +1,35 @@
 # Wiki Home System
 
-This document explains how wiki home pages are rendered, where shared content lives, and how to add version-specific differences without repeating entire files.
+Versioned wiki home pages route through `minecraft-mod/<mod_id>/wiki/<version>/home.md` and use `_layouts/minecraft-mod/wiki/home.html`. The layout always renders a standard introductory paragraph, then chooses between the modular Markdown loader and its legacy data-driven renderer.
 
-## Goals
+## Active modular content
 
-- Keep one shared source of truth per mod for common wiki home content.
-- Keep per-version pages minimal so version navigation still works.
-- Allow version-specific differences that only render when present.
-- Support structured compatibility and translation tables from YAML data.
+The preferred content system is described in [Wiki Module Loader](wiki-module-loader.md). Put shared Markdown modules directly in `minecraft-mod/<mod_id>/wiki/`; put a version override at `minecraft-mod/<mod_id>/wiki/<version>/<module>.md`. The loader selects module order from page frontmatter, legacy `section_order` data, or auto-discovery, in that order. Version files override shared files for the same module ID.
 
-## Rendering Flow
+When one or more modules load, the layout renders them and does not render legacy YAML sections or data-driven announcements. The per-page `wiki_top_note` and `wiki_bottom_note` frontmatter values still render. If the loader finds no module, the layout tries the legacy renderer and finally the `home.md` body.
 
-1. A versioned page like `minecraft-mod/<mod_id>/wiki/<version>/home.md` is requested.
-2. The page uses layout `_layouts/minecraft-mod/wiki/home.html`.
-3. The layout loads:
-   - `site.data.wiki_home[page.mod_id]` (shared mod wiki-home data)
-   - `version_override = wiki_home.version_overrides[page.minecraft_version]` (optional)
-4. The layout renders sections in `section_order` using include files.
-5. If no data exists for that mod, the layout falls back to `{{ content }}` from the page markdown.
+## Legacy data-driven renderer
 
-## Why Version `home.md` Files Still Exist
+Existing `_data/wiki_home/<mod_id>.yml` files remain supported when no Markdown modules load. This is a compatibility path, not the active authoring recommendation. Its top-level structure may include:
 
-The wiki version dropdown in `_layouts/minecraft-mod/wiki/base.html` builds links based on the current page name and each available Minecraft version. Because of this, each version still needs a corresponding `home.md` file to keep links valid.
+- `announcements.top` and `announcements.bottom`
+- `section_order`, listing keys under `sections`
+- `sections`, containing section data
+- `version_overrides`, keyed by the exact `minecraft_version` string
 
-These files can now stay as frontmatter-only stubs unless a local note is needed.
+Legacy section kinds include `intro`, `key_values`, `integrations`, `development`, `effects`, `compatibility`, `translation`, `links`, and `text`. Includes under `_includes/minecraft-mod/wiki/` render these kinds. For a legacy section override, `hide: true` suppresses that section; `mode: replace` replaces its shared section data. Version-specific announcements may provide `top` and `bottom` lists. Page-level `wiki_top_note` and `wiki_bottom_note` are also supported.
 
-## Data Location
+Compatibility sections use `columns`, `rows`, `legend`, and optional `notes`; translation sections use `entries` and optional `closing_text`. Quote YAML strings containing colons, pipes, or Markdown syntax as needed to prevent YAML or Markdown from interpreting them as structure.
 
-- Shared mod wiki-home data: `_data/wiki_home/<mod_id>.yml`
-- Example: `_data/wiki_home/ubesdelight.yml`
+## Version route pages
 
-## Data Contract (High-Level)
+Keep a `home.md` for every wiki version that should have a home route. The version navigation uses the current page name to build links for other available versions. These files can be frontmatter-only when all prose comes from modules, or can contain local Markdown if neither modular content nor legacy section data takes over rendering.
 
-Top-level keys in `_data/wiki_home/<mod_id>.yml`:
+## Authoring and validation
 
-- `mod_id`
-- `announcements`
-  - `top: []`
-  - `bottom: []`
-- `section_order: []`
-- `sections: {}`
-- `version_overrides: {}`
+1. Create or edit shared modules under `minecraft-mod/<mod_id>/wiki/`.
+2. Add a version-specific module under `wiki/<version>/` only when that version needs different content.
+3. Set `wiki_module_order` in home frontmatter when you need an explicit list. An explicit non-empty list also prevents auto-discovery; missing module IDs are skipped.
+4. Build the site with `bundle exec jekyll build` and inspect the generated versioned home pages.
 
-## Supported Placeholder Tokens
-
-Some section fields support runtime placeholders that are replaced from the current page context:
-
-- `{mod_id}` → current page `mod_id`
-- `{version}` → current page `minecraft_version`
-
-Current usage:
-
-- `effects.link_url` in `kind: effects`
-
-### `sections`
-
-Each section is keyed by an ID (for example `features`, `compatibility`) and has a `kind`.
-
-Current section kinds supported by includes:
-
-- `intro`
-- `key_values`
-- `integrations`
-- `development`
-- `effects`
-- `compatibility`
-- `translation`
-- `links`
-- `text`
-
-### Compatibility Structure (`kind: compatibility`)
-
-- `columns`: list of loader columns (`id`, `label`, optional `url`)
-- `rows`: list of Minecraft rows
-  - each row has `minecraft`
-  - and `loaders` map keyed by column `id`
-  - loader values use:
-    - `status`: `supported` | `unsupported` | `planned` | `bugfix`
-    - optional `version`
-    - optional `text`
-- `legend`: list of `{ status, label }`
-- `notes`: optional markdown notes list
-
-### Translation Structure (`kind: translation`)
-
-- `entries`: list of rows with:
-  - `language`
-  - `status`
-  - `version`
-  - `authors`
-- optional `closing_text`
-
-## Version-Specific Content
-
-Use `version_overrides` for historical snapshots or release-specific wiki differences.
-
-Example shape:
-
-```yaml
-version_overrides:
-  "1.21.11":
-    announcements:
-      top:
-        - "Important: Some integrations changed in this version."
-      bottom: []
-    sections:
-      compatibility:
-        mode: replace
-        kind: compatibility
-        title: Compatible Versions
-        columns: ...
-        rows: ...
-      development:
-        hide: true
-```
-
-### Section Override Rules
-
-For `version_overrides.<version>.sections.<section_id>`:
-
-- `hide: true` → section is skipped.
-- `mode: replace` → base section is replaced with override section.
-
-If no override exists for a section, base section content is used.
-
-## Announcement Blocks
-
-Two announcement channels are supported:
-
-1. Data-driven announcements
-   - shared: `announcements.top` / `announcements.bottom`
-   - per-version: `version_overrides.<version>.announcements.top|bottom`
-2. Frontmatter page notes (quick local notes in version page)
-   - `wiki_top_note`
-   - `wiki_bottom_note`
-
-All announcement blocks render only when content exists.
-
-## Include Files
-
-- `_includes/minecraft-mod/wiki/home-section.html`
-  - dispatches by section `kind`
-- `_includes/minecraft-mod/wiki/home-section-compatibility.html`
-  - compatibility table + legend + notes
-  - legend is rendered inline on one line
-  - note pipes are normalized so markdown does not treat them as table columns
-- `_includes/minecraft-mod/wiki/home-section-translation.html`
-  - translation table
-- `_includes/minecraft-mod/wiki/home-announcements.html`
-  - top/bottom note rendering
-
-## Formatting Rules for YAML Content
-
-- Quote list items that contain `:` to avoid YAML interpreting them as key/value objects.
-  - Example: effects bullets like `"Undead Hunger: Immune to ..."`
-- Quote long markdown-heavy strings when practical (links, emphasis, symbols).
-- For compatibility notes that should begin with a literal asterisk, use `"* ..."`.
-
-## Authoring Workflow
-
-### Add or edit shared wiki-home content
-
-1. Edit `_data/wiki_home/<mod_id>.yml`.
-2. Keep section order in `section_order`.
-3. Ensure section IDs in `section_order` exist under `sections`.
-4. Build site:
-   - `bundle exec jekyll build`
-
-### Add version-specific differences
-
-1. Add/update `version_overrides.<minecraft_version>` in the same YAML.
-2. Add only the differences (for example compatibility replacement).
-3. Optionally add `wiki_top_note` or `wiki_bottom_note` to a specific version `home.md`.
-
-### Add a new mod to this system
-
-1. Create `_data/wiki_home/<new_mod_id>.yml`.
-2. Add section data and order.
-3. Keep each version `minecraft-mod/<new_mod_id>/wiki/<version>/home.md` present (frontmatter-only is fine).
-
-## Fallback Behavior
-
-If `_data/wiki_home/<mod_id>.yml` does not exist, the layout renders the markdown body of `home.md` as before. This allows gradual migration mod-by-mod.
-
-## Troubleshooting
-
-### YAML parse errors
-
-- Quote values that contain a trailing colon (`:`).
-- Prefer quoted strings for markdown-heavy lines.
-- Validate indentation carefully (spaces only).
-
-### Section not appearing
-
-- Verify `section_order` contains the section key.
-- Verify the key exists under `sections`.
-- Check for `hide: true` in a matching version override.
-
-### Version override not applying
-
-- Ensure the override key exactly matches `minecraft_version` string in page frontmatter.
-- Example keys: `"1.21.11"`, `"1.20.1"`.
-
-### Effects bullets render like objects (`{"Name"=>"Value"}`)
-
-- Cause: YAML parsed list entries containing `:` as mappings.
-- Fix: quote each bullet line in YAML.
-
-### Compatibility note renders as a table
-
-- Cause: markdown interprets `|` as table separators.
-- Fix: keep notes in `compatibility.notes`; renderer normalizes separators before markdown conversion.
-
-## Expansion Path: Item Details and Block Details
-
-The same data-driven approach can be applied to Item Details and Block Details pages.
-
-Recommended transition strategy:
-
-1. Introduce mod-scoped data files, for example:
-  - `_data/wiki_item_details/<mod_id>.yml`
-  - `_data/wiki_block_details/<mod_id>.yml`
-2. Keep existing versioned markdown pages as routing stubs (same reason as `home.md`).
-3. Add layout-level data loading with optional `version_overrides`.
-4. Reuse the same conditional rendering principles:
-  - shared base sections
-  - version-specific replace/hide behavior
-  - render only if content exists
-5. Migrate mod-by-mod with fallback to `{{ content }}` during rollout.
-
-## Current Status
-
-- Migrated to this system:
-  - Ube's Delight
-  - Fright's Delight
-  - Breeze Bounce
-  - Different Doors
-  - Colourful Clocks
-  - Playful Planes
-- Fright's Delight includes a historical `1.20.1` compatibility override.
+For a new version's route files, use [Wiki Version Scaffolder](wiki-version-scaffolder.md). Recipe data and recipe documentation pages remain separate from home modules; the scaffolder reports whether versioned recipe data exists but does not create or copy recipe files.

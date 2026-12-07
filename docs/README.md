@@ -4,8 +4,9 @@ This directory contains documentation for the ChefMoon website wiki system and m
 
 ## Using Scripts
 
-1. run `release-info-updater.rb` to update data file with information about released mods
-2. run `wiki-status-checker.rb` to get an overview to of all wikis
+- Run `ruby scripts/update_release_info_from_recent_posts.rb` to update release metadata from changelog posts.
+- Run `ruby scripts/check_wiki_status.rb` to report wiki coverage.
+- Run `ruby scripts/scaffold_wiki_version.rb MOD_ID VERSION [--from VERSION] [--dry-run]` to scaffold missing files for a per-version wiki. See [Wiki Version Scaffolder](wiki-version-scaffolder.md).
 
 ## Automated Workflows
 
@@ -28,11 +29,17 @@ The **Wiki Status Report** GitHub Actions workflow automates the wiki status rep
 
 ## Wiki Documentation
 
+### [wiki-version-checklist.md](wiki-version-checklist.md)
+Step-by-step checklist for adding or updating a Minecraft version, including scaffolding, content and recipe review, metadata, status checks, and local preview.
+
 ### [wiki-module-loader.md](wiki-module-loader.md)
 Guide to `_plugins/wiki_module_loader.rb`. Explains how modular wiki markdown files are discovered, how version overrides are resolved, how module content is Liquid-rendered, and how layouts consume `page.wiki_modules`.
 
 ### [wiki-home-system.md](wiki-home-system.md)
-Comprehensive guide to the wiki home system. Explains how wiki pages are rendered, where shared content lives, version-specific overrides, and the data structure for sections, announcements, and compatibility tables. Includes authoring workflows and troubleshooting tips.
+Guide to the active modular wiki home system and the legacy YAML renderer retained as a fallback. Covers shared and version-specific Markdown modules, ordering, route pages, and validation.
+
+### [wiki-version-scaffolder.md](wiki-version-scaffolder.md)
+Guide to `scripts/scaffold_wiki_version.rb`, including CLI arguments, zero-write dry runs, previous-version review, generated files, metadata follow-up, and the mono-wiki restriction.
 
 ### [wiki-status-checker.md](wiki-status-checker.md)
 Guide to the `check_wiki_status.rb` script that scans the repository to identify which Minecraft mod versions have wiki pages. Explains how to run the script, interpret its output, and handle missing wikis. Includes coverage of `mono_wiki` mode for mods with version-agnostic wikis.
@@ -46,6 +53,9 @@ Guide to the `update_release_info_from_recent_posts.rb` script that inspects rec
 Comprehensive styling guide documenting the design system, CSS patterns, and component conventions used across the site. Covers color tokens, typography, spacing, layout patterns, component styles, responsive design, and best practices for maintaining visual consistency when updating pages.
 
 ## Build & Validation
+
+### [local-development.md](local-development.md)
+Setup, local preview, project structure, tests, troubleshooting, and deployment for developers.
 
 ### [translations.md](translations.md)
 Runbook for the translation workflow with jekyll-polyglot. Covers adding a new language, maintaining i18n keys, Lokalise sync, fallback behavior, and release checks.
@@ -66,3 +76,5 @@ Guide to the Recipe Validation System in the recipe generator plugin. Explains h
 - [Wiki Modular Content](../minecraft-mod/)
 - [Wiki Layouts](../_layouts/minecraft-mod/wiki/)
 - [Wiki Module Loader](wiki-module-loader.md)
+
+- [README screenshots](readme-screenshots.md)

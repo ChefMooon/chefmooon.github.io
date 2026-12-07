@@ -26,9 +26,16 @@
                     {%- for recipe_type in recipe_types -%}
                         {%- if recipe_type.loader == nil -%}
                             {%- assign type_slug = recipe_type | split: ":" | last | replace: "_", "-" -%}
-                            <button type="button" class="chip active-base" data-platform="base" data-section="{{ type_slug }}" aria-pressed="true">
-                                <span class="chip-dot"></span>{{ t.crafting_types[recipe_type] | default: site.data.crafting_types[recipe_type] | default: recipe_type }}
-                            </button>
+                            {%- assign chip_label = t.crafting_types[recipe_type] | default: site.data.crafting_types[recipe_type] | default: recipe_type -%}
+                            {%- assign jump_label = t.recipe.jump_to | replace: '{category}', chip_label -%}
+                            <span class="chip-split">
+                                <button type="button" class="chip active-base" data-platform="base" data-section="{{ type_slug }}" aria-pressed="true">
+                                    <span class="chip-dot"></span>{{ chip_label }}
+                                </button>
+                                <button type="button" class="chip-jump" data-jump-section="{{ type_slug }}" data-platform="base" aria-label="{{ jump_label | escape }}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3" stroke-linecap="round"></path></svg>
+                                </button>
+                            </span>
                         {%- endif -%}
                     {%- endfor -%}
                 </div>
@@ -44,9 +51,16 @@
                             {%- if recipe_type.loader == 'fabric' -%}
                                 {%- assign type_slug = recipe_type.value | split: ":" | last | replace: "_", "-" -%}
                                 {%- assign section_slug = type_slug | append: "-" | append: recipe_type.loader -%}
-                                <button type="button" class="chip active-fabric" data-platform="fabric" data-section="{{ section_slug }}" aria-pressed="true">
-                                    <span class="chip-dot"></span>{{ t.crafting_types[recipe_type.value] | default: site.data.crafting_types[recipe_type.value] | default: recipe_type.value }}
-                                </button>
+                                {%- assign chip_label = t.crafting_types[recipe_type.value] | default: site.data.crafting_types[recipe_type.value] | default: recipe_type.value -%}
+                                {%- assign jump_label = t.recipe.jump_to | replace: '{category}', chip_label -%}
+                                <span class="chip-split">
+                                    <button type="button" class="chip active-fabric" data-platform="fabric" data-section="{{ section_slug }}" aria-pressed="true">
+                                        <span class="chip-dot"></span>{{ chip_label }}
+                                    </button>
+                                    <button type="button" class="chip-jump" data-jump-section="{{ section_slug }}" data-platform="fabric" aria-label="{{ jump_label | escape }}">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3" stroke-linecap="round"></path></svg>
+                                    </button>
+                                </span>
                             {%- endif -%}
                         {%- endfor -%}
                     </div>
@@ -63,9 +77,16 @@
                             {%- if recipe_type.loader == 'forge' or recipe_type.loader == 'neoforge' -%}
                                 {%- assign type_slug = recipe_type.value | split: ":" | last | replace: "_", "-" -%}
                                 {%- assign section_slug = type_slug | append: "-" | append: recipe_type.loader -%}
-                                <button type="button" class="chip active-forge" data-platform="forge" data-section="{{ section_slug }}" aria-pressed="true">
-                                    <span class="chip-dot"></span>{{ t.crafting_types[recipe_type.value] | default: site.data.crafting_types[recipe_type.value] | default: recipe_type.value }}
-                                </button>
+                                {%- assign chip_label = t.crafting_types[recipe_type.value] | default: site.data.crafting_types[recipe_type.value] | default: recipe_type.value -%}
+                                {%- assign jump_label = t.recipe.jump_to | replace: '{category}', chip_label -%}
+                                <span class="chip-split">
+                                    <button type="button" class="chip active-forge" data-platform="forge" data-section="{{ section_slug }}" aria-pressed="true">
+                                        <span class="chip-dot"></span>{{ chip_label }}
+                                    </button>
+                                    <button type="button" class="chip-jump" data-jump-section="{{ section_slug }}" data-platform="forge" aria-label="{{ jump_label | escape }}">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3" stroke-linecap="round"></path></svg>
+                                    </button>
+                                </span>
                             {%- endif -%}
                         {%- endfor -%}
                     </div>

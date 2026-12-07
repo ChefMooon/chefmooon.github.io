@@ -30,7 +30,7 @@
     {%- assign tool = recipe['tool'] -%}
     {%- assign tool_tag = site.data.tags[mc_version][tool] -%}
     {%- if tool_tag -%}
-        <p><strong>{{ t.recipe.tool }}:</strong> <span title="{{ tool }}" style="cursor: pointer;">{{ tool_tag }}<span class="tag-info">*</span></span></p>
+        <p><strong>{{ t.recipe.tool }}:</strong> <span title="{{ tool }}" class="has-tooltip">{{ tool_tag }}<span class="tag-info">*</span></span></p>
     {%- else -%}
         <p><strong>{{ t.recipe.tool }}:</strong> {{ recipe['tool'] }}</p>
     {%- endif -%}
@@ -42,7 +42,7 @@
             {%- assign condition_type = condition['condition'] -%}
             {%- assign load_condition_info = site.data.load_conditions[condition_type] -%}
             {%- if load_condition_info -%}
-                <p title="{{ load_condition_info.description }}" style="cursor: pointer;">
+                <p title="{{ load_condition_info.description }}" class="has-tooltip">
                     {{ t.load_conditions[condition_type] | default: load_condition_info.id }}
                 </p>
             {%- else -%}
@@ -60,7 +60,7 @@
             {%- assign condition_type = condition['type'] -%}
             {%- assign load_condition_info = site.data.load_conditions[condition_type] -%}
             {%- if load_condition_info -%}
-                <p title="{{ load_condition_info.description }}" style="cursor: pointer;">
+                <p title="{{ load_condition_info.description }}" class="has-tooltip">
                     {{ t.load_conditions[condition_type] | default: load_condition_info.id }}
                 </p>
             {%- else -%}

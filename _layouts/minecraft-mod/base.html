@@ -8,15 +8,17 @@ layout: default
 {%- assign changelog_button = site.data.mod_buttons | where: "id", "changelog" | first -%}
 {%- assign roadmap_button = site.data.mod_buttons | where: "id", "roadmap" | first -%}
 
-<section style="padding: 1.5rem 0 0.5rem;">
+<section>
     <div class="container">
-        <nav aria-label="{{ base_mod_info.title | escape }} navigation">
-            <div class="social-pills" style="justify-content: center;">
-                <a class="social-pill" href="{{ page.mod_id | relative_url }}" style="--pill-color: {{ home_button.color }}">{{ home_button.label }}</a>
-                <a class="social-pill" href="{{ page.mod_id | relative_url }}/wiki/{{ base_mod_info.wiki_default_minecraft_version | escape }}/home.html" style="--pill-color: {{ wiki_button.color }}">{{ wiki_button.label }}</a>
-                <a class="social-pill" href="{{ page.mod_id | relative_url }}/changelog.html" style="--pill-color: {{ changelog_button.color }}">{{ changelog_button.label }}</a>
-                <a class="social-pill" href="{{ page.mod_id | relative_url }}/roadmap.html" style="--pill-color: {{ roadmap_button.color }}">{{ roadmap_button.label }}</a>
-            </div>
+        <nav class="mod-tabs" aria-label="{{ base_mod_info.title | escape }} navigation" style="--tab-accent: {{ base_mod_info.accent_colour | default: 'var(--green)' }}">
+            {%- capture home_href -%}{{ page.mod_id | relative_url }}{%- endcapture -%}
+            {%- capture wiki_href -%}{{ page.mod_id | relative_url }}/wiki/{{ base_mod_info.wiki_default_minecraft_version | escape }}/home.html{%- endcapture -%}
+            {%- capture changelog_href -%}{{ page.mod_id | relative_url }}/changelog.html{%- endcapture -%}
+            {%- capture roadmap_href -%}{{ page.mod_id | relative_url }}/roadmap.html{%- endcapture -%}
+            <a class="mod-tab{% unless page.url contains '/wiki/' or page.url contains '/changelog' or page.url contains '/roadmap' %} is-current{% endunless %}" href="{{ home_href }}"{% unless page.url contains '/wiki/' or page.url contains '/changelog' or page.url contains '/roadmap' %} aria-current="page"{% endunless %}>{{ home_button.label }}</a>
+            <a class="mod-tab{% if page.url contains '/wiki/' %} is-current{% endif %}" href="{{ wiki_href }}"{% if page.url contains '/wiki/' %} aria-current="page"{% endif %}>{{ wiki_button.label }}</a>
+            <a class="mod-tab{% if page.url contains '/changelog' %} is-current{% endif %}" href="{{ changelog_href }}"{% if page.url contains '/changelog' %} aria-current="page"{% endif %}>{{ changelog_button.label }}</a>
+            <a class="mod-tab{% if page.url contains '/roadmap' %} is-current{% endif %}" href="{{ roadmap_href }}"{% if page.url contains '/roadmap' %} aria-current="page"{% endif %}>{{ roadmap_button.label }}</a>
         </nav>
     </div>
 </section>

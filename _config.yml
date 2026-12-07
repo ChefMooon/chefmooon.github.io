@@ -79,6 +79,13 @@ debug: false
 # Excluded items can be processed by explicitly listing the directories or
 # their entries' file path in the `include:` list.
 #
+exclude:
+  - AGENTS.md
+  - changelog.md
+  - README.md
+  - docs/
+  - lib/recipe_generator/README.md
+
 # exclude:
 #   - .sass-cache/
 #   - .jekyll-cache/

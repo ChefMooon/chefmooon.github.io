@@ -5,7 +5,7 @@ layout: default
 {%- assign t = site.data.i18n[site.active_lang].strings -%}
 {%- unless t -%}{%- assign t = site.data.i18n.en.strings -%}{%- endunless -%}
 
-<section style="padding: 2rem 0 4rem;">
+<section class="section--page">
     <div class="container">
         <h1 class="section-heading">{{ page.title | escape }}</h1>
 
@@ -28,13 +28,8 @@ layout: default
         <div class="roadmap-links" aria-label="Roadmap links to other mods">
             <div class="social-pills roadmap-pills">
                 {%- for mod in site.data.minecraft_mods -%}
-                    <a
-                        class="social-pill roadmap-pill"
-                        href="/{{ mod.id }}/roadmap.html"
-                        style="--pill-color: {{ mod.accent_colour | default: 'var(--accent-base)' }}"
-                    >
-                        {{ mod.title }}
-                    </a>
+                    {%- capture roadmap_url -%}/{{ mod.id }}/roadmap.html{%- endcapture -%}
+                    {% include pill.html href=roadmap_url label=mod.title extra_class="roadmap-pill" %}
                 {%- endfor -%}
             </div>
         </div>
