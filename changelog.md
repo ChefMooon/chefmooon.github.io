@@ -32,4 +32,4 @@
 - Prevented layout shifts when the scrollbar appears.
 - Kept the unused theme stylesheet from compiling.
 
-Record site releases by date, newest first, using applicable Added, Changed, Fixed and Removed sections.
+Record site releases by date, newest first (releases from 2.0.2 also carry a version, see the release-site skill), using applicable Added, Changed, Fixed and Removed sections.

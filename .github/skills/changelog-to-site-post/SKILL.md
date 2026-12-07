@@ -16,8 +16,11 @@ title: "A descriptive title"
 author: ChefMooon
 date: YYYY-MM-DD HH:MM:SS -0500
 categories: misc
+site_version: "major.minor.patch"
 ---
 ```
+
+Set `site_version` on a release announcement to `version` from `_config.yml`; omit it for posts that do not announce a release. See the release-site skill for how it is shown.
 
 Use the approved actual numeric UTC offset; avoid a future publication time that would exclude the post from the build. The expected URL is `/misc/YYYY/MM/DD/lowercase-kebab-slug.html`; the `main` directory is not part of it. The layout supplies title, date and author, so do not duplicate them in the body.
 
