@@ -61,7 +61,7 @@ bundle exec jekyll build
 
 The output goes to `_site/`. To check generated internal links, build first and then run:
 
-```sh
+```powershell
 bundle exec htmlproofer ./_site --assume-extension=.html --disable-external --root-dir (Resolve-Path _site).Path
 ```
 

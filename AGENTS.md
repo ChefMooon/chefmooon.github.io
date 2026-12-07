@@ -26,7 +26,7 @@ uses Ruby 3.3; the lockfile records Bundler 2.6.2. Install Ruby build tools on
 Windows, and use Node.js and npm for browser tests. Theme installation needs network
 access. See [local development](docs/local-development.md) for details.
 
-```sh
+```powershell
 bundle install
 bundle exec jekyll serve
 bundle exec jekyll build

@@ -56,7 +56,7 @@ Restart it after changing `_config.yml` or Ruby plugin code.
 | --- | --- | --- |
 | `bundle exec jekyll serve` | Local site preview | While developing |
 | `bundle exec jekyll build` | Build the site into `_site/` | Before checking generated output |
-| `bundle exec htmlproofer ./_site --assume-extension=.html --disable-external --root-dir (Resolve-Path _site).Path` | Generated internal links | After building |
+| `bundle exec htmlproofer ./_site --assume-extension=.html --disable-external --root-dir (Resolve-Path _site).Path` | Generated internal links (PowerShell) | After building |
 | `ruby run_tests.rb` | Recipe fixture, edge-case, and discovery tests | After recipe changes |
 | `npm --prefix _e2e run test` | Browser tests | After browser-facing changes |
 
