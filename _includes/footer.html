@@ -23,6 +23,9 @@
                     {%- endfor -%}
                 {%- endfor %}
                  · <a href="{{ site.feed.path | default: 'feed.xml' | absolute_url }}" target="_blank" class="footer-link" title="RSS Feed">{{ t.footer.rss }}</a>
+                {%- if site.version %}
+                 · <span class="footer-version">{{ t.layout.version_prefix }}{{ site.version | escape }}</span>
+                {%- endif %}
             </p>
         </div>
     </div>
