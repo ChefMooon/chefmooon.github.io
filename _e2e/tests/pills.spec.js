@@ -34,3 +34,15 @@ test('Mods nav trigger marks mod pages as the current section', async ({ page })
   await page.goto('/frightsdelight/');
   await expect(page.locator('.nav-dropdown-trigger')).toHaveClass(/active/);
 });
+
+for (const theme of ['dark', 'light']) {
+  test(`mobile mod tabs stay on one row in ${theme} theme`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await prepare(page, { theme });
+    await page.goto('/frightsdelight/');
+    const tabs = page.locator('.mod-tab');
+    await expect(tabs).toHaveCount(4);
+    const positions = await tabs.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().top));
+    expect(new Set(positions).size).toBe(1);
+  });
+}
