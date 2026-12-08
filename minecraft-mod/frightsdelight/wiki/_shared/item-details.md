@@ -55,7 +55,7 @@ The Bone Shard is a throwable item that is used in the kebab recipe's. It is mad
 
 # Effect Details
 
-7 Status Effects add a psychological “horror” element to each dish. 5 harmful Status Effects help balance each dish to add minor inconveniences or non-intrusive psychological horror elements while still providing good quality food. 2 beneficial Status Effects help by giving immunity to certain effects. 
+7 Status Effects add a psychological “horror” element to each dish. 5 harmful Status Effects help balance each dish to add minor inconveniences or non-intrusive psychological horror elements while still providing good quality food. 2 beneficial Status Effects help by giving immunity to certain effects.
 
 The information about the duration and chance of effects from food is found in [Item Details](/frightsdelight/wiki/1.21.1/item-details.html#general)
 

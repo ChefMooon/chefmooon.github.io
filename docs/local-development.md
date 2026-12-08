@@ -4,7 +4,7 @@ ChefMooon's Hub is a Jekyll static site. Jekyll combines Markdown pages, Liquid 
 
 ## Prerequisites
 
-- Git and Ruby with Bundler. The GitHub Pages workflow uses Ruby **3.3.3**; the lockfile records Bundler **2.6.2**. On Windows, use a Ruby installation with the development tools needed to compile native gems (such as RubyInstaller with Devkit).
+- Git and Ruby with Bundler. The GitHub Pages workflow uses Ruby **3.3**; the lockfile records Bundler **2.6.2**. On Windows, use a Ruby installation with the development tools needed to compile native gems (such as RubyInstaller with Devkit).
 - Internet access for the initial gem installation: the Gemfile includes the Minima theme from GitHub, and the site also uses a remote theme.
 - Node.js and npm only if you want to run the Playwright browser tests. The Node dependencies live in `_e2e`, not at the repository root.
 
@@ -61,8 +61,8 @@ bundle exec jekyll build
 
 The output goes to `_site/`. To check generated internal links, build first and then run:
 
-```sh
-bundle exec htmlproofer ./_site --assume-extension --disable-external
+```powershell
+bundle exec htmlproofer ./_site --assume-extension=.html --disable-external --root-dir (Resolve-Path _site).Path
 ```
 
 External links are intentionally excluded from this check; see the [HTMLProofer guide](htmlproofer.md) for details.
@@ -93,7 +93,7 @@ Playwright starts Jekyll on `http://127.0.0.1:4000` if a server is not already a
 
 ## Deployment and troubleshooting
 
-- Pushes to `main`, or a manual run of **Deploy Jekyll site to Pages**, build and deploy through [GitHub Actions](../.github/workflows/jekyll.yml). The workflow builds with `JEKYLL_ENV=production` and a Pages-provided base path. A successful local preview does not itself publish the site.
+- Pushes to `main`, or a manual run of **Deploy Jekyll site to Pages**, build and deploy through [GitHub Actions](../.github/workflows/jekyll.yml). The workflow builds with `JEKYLL_ENV=production` and a Pages-provided base path. A successful local preview does not itself publish the site. Work on `dev`; agents must not push, merge to `main`, or tag without explicit owner instruction. Follow [release-site](../.github/skills/release-site/SKILL.md) for intentional releases.
 - If `bundle install` fails while compiling a gem, check that Ruby's native build tools are installed and that your Ruby version matches the workflow. If a gem or theme cannot be fetched, check network access to RubyGems and GitHub.
 - If a change does not appear, check the terminal for build errors, refresh the browser, and restart Jekyll for configuration or plugin changes. Run `bundle exec jekyll clean` followed by `bundle exec jekyll serve` if stale generated output or cache is suspected.
 - If Playwright cannot find Chromium, rerun the browser installation command. If screenshot comparisons fail across platforms, inspect the generated differences and the platform-specific baselines before updating them.

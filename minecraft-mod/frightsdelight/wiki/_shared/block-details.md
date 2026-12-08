@@ -14,7 +14,7 @@ quick_links:
 
 ## Berry Bushes
 
-The following bushes can grow in any dimension when light and block requirements are met. 
+The following bushes can grow in any dimension when light and block requirements are met.
 
 ### Soul Berry Bush
 
@@ -41,8 +41,6 @@ Berry bushes can be planted on some Resurgent/Soul Soil. Expand dropdown for det
 <p>
 ✅ Nether's Delight (Fabric) - StevePlayzz_ [<a href="https://www.curseforge.com/minecraft/mc-mods/nethers-delight-fabric" target="_blank">CurseForge</a>]
 </p>
-
-<a href="" target="_blank"></a>
 
 <strong>Forge</strong>
 <p>
@@ -129,7 +127,7 @@ This is a placeable version of drinks. It can contain 1-4 servings and face any 
 
 **Picking Up**
 - Right-Click the placed Glass Cup with an empty hand to pick up.
-- Servings also drop when the block is broken. 
+- Servings also drop when the block is broken.
 
 **Rotating**
 - Right-Click the placed Glass Cup with any tool to rotate.
@@ -138,7 +136,7 @@ This is a placeable version of drinks. It can contain 1-4 servings and face any 
 
 ## Candy Mold
 
-This a block that is used to make candy items. Unfired Molds are made on the cutting board and then smelted. 
+This a block that is used to make candy items. Unfired Molds are made on the cutting board and then smelted.
 
 Variations:
 - Lollipop Mold*

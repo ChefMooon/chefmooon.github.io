@@ -36,6 +36,9 @@ layout: default
 										&nbsp;-&nbsp;
 									{%- endif -%}
 								{%- endif -%}
+								{%- if post.site_version -%}
+									{{ post.site_version | escape }}&nbsp;-&nbsp;
+								{%- endif -%}
 								{%- if post.title -%}
 									{{ post.title | escape }}
 								{%- endif -%}

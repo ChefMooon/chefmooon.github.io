@@ -2,7 +2,7 @@
 
 ## Overview
 
-This test suite validates the Recipe Generator plugin's ability to handle multiple recipe formats and detect format variations across Minecraft versions.
+The recipe test suites validate the Recipe Generator plugin's ability to handle multiple recipe formats and detect format variations across Minecraft versions.
 
 ## Structure
 
@@ -20,6 +20,8 @@ _tests/
 ```
 
 ## Running Tests
+
+The repository also includes `scaffold_wiki_version_test.rb` and `wiki_details_loader_test.rb` for wiki scaffolding and shared wiki details loading; run them individually with Ruby (or run all Ruby suites via `ruby run_tests.rb`) after changes in those areas.
 
 ### Prerequisites
 

@@ -1,11 +1,16 @@
 ---
 layout: default
 ---
+{%- assign t = site.data.i18n[site.active_lang].strings -%}
+{%- unless t -%}{%- assign t = site.data.i18n.en.strings -%}{%- endunless -%}
 
 <article class="mod-changelog-post section--page">
   <div class="container">
     <header class="post-header">
       <h1 class="post-title">{{ page.title | escape }}</h1>
+      {%- if page.site_version %}
+      <h2 class="post-subtitle">{{ t.layout.version_prefix }}{{ page.site_version | escape }}</h2>
+      {%- endif %}
       <p class="post-meta">
         {{ page.date | date: "%b %-d, %Y" }}
         {%- if page.author -%}

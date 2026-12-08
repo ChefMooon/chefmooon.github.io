@@ -1,5 +1,23 @@
 # Site changelog
 
+## 2026-12-08
+
+### Added
+
+- Added the site version to the footer and release posts.
+
+### Changed
+
+- Updated release, test and validation guides to match the site's code.
+
+### Fixed
+
+- Linked the footer author name to the GitHub profile.
+- Removed empty links from Frights Delight block details.
+- Kept wide tables and long text within narrow screens.
+- Kept mobile mod tabs on one row.
+- Hosted Frights Delight item images on the site itself.
+
 ## 2026-12-07
 
 ### Added
@@ -18,4 +36,4 @@
 - Prevented layout shifts when the scrollbar appears.
 - Kept the unused theme stylesheet from compiling.
 
-Record site releases by date, newest first, using applicable Added, Changed, Fixed and Removed sections.
+Record site releases by date, newest first (releases from 2.0.2 also carry a version, see the release-site skill), using applicable Added, Changed, Fixed and Removed sections.

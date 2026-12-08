@@ -21,7 +21,7 @@ All wild crops only spawn naturally in the following biomes; Jungle, Bamboo Jung
 **Ube:** Wild Ube, Cornflower  
 **Garlic** Wild Garlic, Pink Tulip  
 **Ginger:** Wild Ginger, Lily of the Valley  
-**Lemongrass:** Wild Lemongrass, Azure Bluet 
+**Lemongrass:** Wild Lemongrass, Azure Bluet
 
 Biomes can be added with datapacks, see here(datapack info coming soon).
 
@@ -38,7 +38,7 @@ As of V0.2.0 Wild Crop spawning can be changed with datapacks
 
 ## Punch Bowls
 
-Punch Bowls are large versions of drinks you are able to place, providing multiple drink servings. 
+Punch Bowls are large versions of drinks you are able to place, providing multiple drink servings.
 
 ### Usage
 
@@ -70,7 +70,7 @@ This is a placeable version of drinks. It can contain 1-4 servings and face any 
 
 **Picking Up**
 - Right-Click the placed Glass Cup with an empty hand to pick up.
-- Servings also drop when the block is broken. 
+- Servings also drop when the block is broken.
 
 **Rotating**
 - Right-Click the placed Glass Cup with any tool to rotate.
@@ -92,7 +92,7 @@ This block has special varaints that can be created by adding(right-click) an ed
 Created when adding any item that is edible. Can display 1-6 items depending on shape.
 
 **Special Variants**   
-Created when adding a valid item. 
+Created when adding a valid item.
 
 **Valid items**: Lumpia, Ensaymada, Ube Ensaymada, Pandesal, Ube Pandesla, Hopia Munggo, Hopia Ube, Sinangag, Cooked Rice, Fried Rice
 

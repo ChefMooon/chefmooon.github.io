@@ -72,6 +72,8 @@ layout: default
               {%- endif -%}
               {%- if post.mod_version -%}
                 <span class="tag-result-release">v{{ post.mod_version | escape }}</span>
+              {%- elsif post.site_version -%}
+                <span class="tag-result-release">v{{ post.site_version | escape }}</span>
               {%- endif -%}
             </div>
             <h2 class="tag-result-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>

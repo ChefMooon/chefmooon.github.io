@@ -57,7 +57,7 @@ layout: default
 					<span class="update-card-date">{{ post.date | date: date_format }}</span>
 					<div>
 						{% if post.mod_id %}{%- assign post_mod_i18n = site.data.i18n[site.active_lang].strings.mods[post.mod_id] -%}{%- unless post_mod_i18n -%}{%- assign post_mod_i18n = site.data.i18n.en.strings.mods[post.mod_id] -%}{%- endunless -%}<div class="update-card-mod">{{ post_mod_i18n.title | default: mod_info.title }}</div>{% endif %}
-						<div class="update-card-title">{% if post.mod_version %}{{ post.mod_version }} - {% endif %}{{ post.title }}</div>
+						<div class="update-card-title">{% if post.mod_version %}{{ post.mod_version }} - {% elsif post.site_version %}{{ post.site_version | escape }} - {% endif %}{{ post.title }}</div>
 					</div>
 					<span class="update-card-arrow">&rarr;</span>
 				</a>

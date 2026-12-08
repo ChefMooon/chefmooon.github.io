@@ -27,7 +27,7 @@ Validates that every ingredient tag referenced in a recipe has a corresponding h
 
 ### Validation Schemas
 
-Each recipe type has a schema defined in `RECIPE_SCHEMAS` that specifies:
+Each non-Create recipe type has a schema registered in `SchemaRegistry` (Create types register `schema: nil` and use `validate_create_recipe`) that specifies:
 - **Required fields**: Fields that must be present
 - **Field types**: Expected data types for each field (e.g., `Hash`, `String`, `Array`, `Integer`)
 
@@ -44,6 +44,9 @@ Supported recipe types and their required fields:
 | `ubesdelight:baking_mat` | `tool`, `ingredients`, `processing_stages`, `result` |
 | `farmersdelight:cutting` | `tool`, `ingredients`, `result` |
 | `farmersdelight:cooking` | `ingredients`, `result` |
+| `differentdoors:swing_to_slide` | `ingredients`, `result` |
+| `differentdoors:slide_to_swing` | `ingredients`, `result` |
+| `differentdoors:waxed_copper` | `ingredients`, `result` |
 | `create:milling` | `ingredients`, `results`, `processingTime` |
 | `create:mixing` | `ingredients`, `results` |
 | `create:emptying` | `ingredients`, `results` |
@@ -121,45 +124,7 @@ When you see validation errors in the build output:
 
 ## Adding New Recipe Types
 
-To add validation support for a new recipe type:
-
-1. **Open** `_plugins/recipe_generator.rb`
-2. **Find** the `RECIPE_SCHEMAS` constant near the top of the class
-3. **Add a new entry** following the pattern below:
-
-```ruby
-'my:recipe_type' => {
-    required_fields: ['field1', 'field2', 'field3'],
-    field_types: { 
-        'field1' => [Hash], 
-        'field2' => [Array], 
-        'field3' => [Hash, String]  # Multiple acceptable types
-    }
-}
-```
-
-4. **Add a normalization method** (if not already present):
-
-```ruby
-def normalize_my_recipe_type(key, recipe_data)
-    {
-        'filename' => key,
-        'load_conditions' => normalize_load_conditions(recipe_data),
-        'type' => recipe_data['type'],
-        'input' => normalize_combined_input(recipe_data['ingredients']),
-        'output' => normalize_output(recipe_data['result'])
-    }
-end
-```
-
-5. **Add a case statement** in `normalize_recipe_data()`:
-
-```ruby
-when 'my:recipe_type'
-    normalize_my_recipe_type(key, recipe_data)
-```
-
-6. **Test** by running: `bundle exec jekyll serve` and checking for validation messages
+Follow the [recipe generator architecture](../lib/recipe_generator/README.md): inspect existing data and a related normalizer, register the type and schema in its mod module via `SchemaRegistry`, and add focused tests. New mod modules must also be required and included by the coordinator. `_data/crafting_types.yml` only supplies display names.
 
 ## Build Behavior
 
@@ -373,10 +338,9 @@ No explicit `schema_version` field is needed.
 ## Related Files
 
 - **Plugin**: [`_plugins/recipe_generator.rb`](../_plugins/recipe_generator.rb)
-- **Recipe Schemas**: `RECIPE_SCHEMAS` constant, lines 13-63 in recipe_generator.rb
-- **Recipe Validation Methods**: `validate_recipe()` and `log_validation_error()`, lines 75-120 in recipe_generator.rb
-- **Tag Collection Methods**: `collect_tags_from_ingredient()` and `collect_tags_from_recipe()`, lines 123-149 in recipe_generator.rb
-- **Tag Validation Methods**: `validate_tags()` and `log_tag_validation_summary()`, lines 151-175 in recipe_generator.rb
+- **Recipe Schemas**: `SchemaRegistry` and mod modules in `lib/recipe_generator/`
+- **Recipe Validation Methods**: `validate_recipe()`, `validate_create_recipe()`, `log_validation_error()`, and `log_validation_summary()` in [`lib/recipe_generator/validation.rb`](../lib/recipe_generator/validation.rb)
+- **Tag Collection and Validation Methods**: `collect_tags_from_ingredient()`, `collect_tags_from_recipe()`, `validate_tags()`, and `log_tag_validation_summary()` in [`lib/recipe_generator/tag_collection.rb`](../lib/recipe_generator/tag_collection.rb)
 - **Recipe Data**: `_data/{mod_id}/recipes/{version}/`
 - **Tag Definitions**: `_data/tags/{version}.yml`
 
@@ -384,8 +348,8 @@ No explicit `schema_version` field is needed.
 
 | Action | Where |
 |---|---|
-| Add validation schema for new recipe type | `recipe_generator.rb`, `RECIPE_SCHEMAS` constant |
-| Add normalization for new recipe type | `recipe_generator.rb`, `normalize_recipe_data()` method |
+| Add validation schema for new recipe type | The relevant mod module and `SchemaRegistry` |
+| Add normalization for new recipe type | The relevant mod normalizer module |
 | See recipe validation errors during build | Build output, search for `Recipe validation failed` |
 | See recipe validation summary per mod version | Build output, search for `Recipe Validation Summary` |
 | Add a missing tag definition | `_data/tags/{version}.yml` |

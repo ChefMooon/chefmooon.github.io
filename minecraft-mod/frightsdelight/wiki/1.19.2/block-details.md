@@ -49,8 +49,6 @@ Berry bushes can be planted on some Resurgent/Soul Soil. Expand dropdown for det
 ✅ Nether's Delight (Fabric) - StevePlayzz_ [<a href="https://www.curseforge.com/minecraft/mc-mods/nethers-delight-fabric" target="_blank">CurseForge</a>]
 </p>
 
-<a href="" target="_blank"></a>
-
 <strong>Forge</strong>
 <p>
 ❌ Nether's Delight - Umpaz [<a href="https://modrinth.com/mod/nethers-delight" target="_blank">Modrinth</a> | <a href="https://www.curseforge.com/minecraft/mc-mods/nethers-delight" target="_blank">CurseForge</a>]

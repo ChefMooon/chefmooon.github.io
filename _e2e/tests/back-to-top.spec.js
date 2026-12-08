@@ -25,7 +25,8 @@ test.describe('back-to-top theme and viewport matrix', () => {
 
         const box = await button.boundingBox();
         expect(box).not.toBeNull();
-        const rightGap = width - (box.x + box.width);
+        const contentRight = await page.evaluate(() => document.documentElement.getBoundingClientRect().right);
+        const rightGap = contentRight - (box.x + box.width);
         const bottomGap = 800 - (box.y + box.height);
         expect(rightGap).toBeCloseTo(width === 1280 ? 24 : 16, 0);
         expect(bottomGap).toBeCloseTo(width === 1280 ? 24 : 16, 0);

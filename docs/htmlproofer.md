@@ -18,16 +18,17 @@ bundle install
 
 ### Standard Command
 
-```bash
-bundle exec htmlproofer ./_site --assume-extension --disable-external
+```powershell
+bundle exec htmlproofer ./_site --assume-extension=.html --disable-external --root-dir (Resolve-Path _site).Path
 ```
 
 ### Command Explanation
 
 - `htmlproofer` - The main command
 - `./_site` - The directory to scan (Jekyll's generated output directory)
-- `--assume-extension` - Treats root-relative URLs (e.g., `/about`) as if they have `.html` extension (e.g., `/about.html`)
+- `--assume-extension=.html` - Resolves extensionless links using the `.html` extension
 - `--disable-external` - **Do not check external URLs** (see "Ignored Error Types" below for why)
+- `--root-dir (Resolve-Path _site).Path` - Uses the absolute generated site directory to resolve root-relative links
 
 ## Why We Disable External Link Checking
 
@@ -42,8 +43,8 @@ External link checking is disabled (`--disable-external`) for the following reas
 
 If you need to validate external links (e.g., for a specific audit), you can run:
 
-```bash
-bundle exec htmlproofer ./_site --assume-extension
+```powershell
+bundle exec htmlproofer ./_site --assume-extension=.html --root-dir (Resolve-Path _site).Path
 ```
 
 **Note:** This will likely fail on transient network issues. Use with caution.

@@ -32,7 +32,7 @@ Visit [ChefMooon's Hub](https://chefmooon.github.io/).
 
 **To run locally:**
 
-The deployment workflow uses Ruby 3.3.3; `Gemfile.lock` records Bundler 2.6.2.
+The deployment workflow uses Ruby 3.3; `Gemfile.lock` records Bundler 2.6.2.
 Install Git, Ruby, Bundler, and the native build tools needed by your Ruby gems
 (on Windows, RubyInstaller with Devkit is one option). Initial installation needs
 network access for RubyGems and the Minima theme hosted on GitHub. Node.js and npm
@@ -56,7 +56,7 @@ Restart it after changing `_config.yml` or Ruby plugin code.
 | --- | --- | --- |
 | `bundle exec jekyll serve` | Local site preview | While developing |
 | `bundle exec jekyll build` | Build the site into `_site/` | Before checking generated output |
-| `bundle exec htmlproofer ./_site --assume-extension --disable-external` | Generated internal links | After building |
+| `bundle exec htmlproofer ./_site --assume-extension=.html --disable-external --root-dir (Resolve-Path _site).Path` | Generated internal links (PowerShell) | After building |
 | `ruby run_tests.rb` | Recipe fixture, edge-case, and discovery tests | After recipe changes |
 | `npm --prefix _e2e run test` | Browser tests | After browser-facing changes |
 
