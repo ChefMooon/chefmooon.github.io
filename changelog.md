@@ -1,5 +1,11 @@
 # Site changelog
 
+## 2026-12-08 (security update)
+
+### Security
+
+- Updated the site's build dependencies to resolve 24 security alerts.
+
 ## 2026-12-08
 
 ### Added
