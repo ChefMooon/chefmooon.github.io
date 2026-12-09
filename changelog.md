@@ -1,5 +1,11 @@
 # Site changelog
 
+## 2026-12-09
+
+### Added
+
+- Added a site updates tag for website announcements.
+
 ## 2026-12-08 (security update)
 
 ### Security
