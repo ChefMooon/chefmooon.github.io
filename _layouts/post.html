@@ -17,6 +17,13 @@ layout: default
           <span> • {{ page.author }}</span>
         {%- endif -%}
       </p>
+      {%- if page.tags.size > 0 %}
+      <div class="post-meta-chips">
+        {%- for tag in page.tags %}
+        <a class="meta-chip meta-chip--version" href="{{ '/tag/' | relative_url }}{{ tag }}.html">{{ tag | escape }}</a>
+        {%- endfor %}
+      </div>
+      {%- endif %}
     </header>
 
     <div class="post-content">
