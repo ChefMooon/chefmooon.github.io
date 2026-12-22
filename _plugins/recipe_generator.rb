@@ -30,6 +30,7 @@ require 'mods/mod_farmersdelight'
 require 'mods/mod_create'
 require 'mods/mod_ubesdelight'
 require 'mods/mod_differentdoors'
+require 'mods/mod_playfulplanes'
 
 module Jekyll
     class RecipeGenerator
@@ -44,6 +45,7 @@ module Jekyll
         include RecipeGenerator::Mods::Create
         include RecipeGenerator::Mods::UbesDelight
         include RecipeGenerator::Mods::DifferentDoors
+        include RecipeGenerator::Mods::PlayfulPlanes
 
         def initialize(config = {})
             super(config)

@@ -173,3 +173,21 @@ for (const theme of ['dark', 'light']) {
     });
   }
 }
+
+test('playful planes potion recipe components render readably without raw hashes', async ({ page }) => {
+  await prepare(page, { theme: 'dark' });
+  await page.goto('/playfulplanes/wiki/1.21.8/recipes.html');
+  const components = page.locator('.recipe-component-list');
+  expect(await components.count()).toBeGreaterThanOrEqual(37);
+  const allText = await components.allTextContents();
+  for (const text of allText) {
+    expect(text).not.toMatch(/\{["']/);
+    expect(text).not.toContain('=>');
+  }
+  const joined = allText.join('\n');
+  expect(joined).toContain('Fire Resistance (8:00)');
+  expect(joined).toContain('Instant Health II');
+  expect(joined).toContain('Slowness IV (0:20)');
+  expect(joined).toContain('Regeneration II (0:22)');
+  expect(joined).toContain('Poison II (0:21)');
+});

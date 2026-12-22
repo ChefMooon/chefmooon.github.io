@@ -1,5 +1,6 @@
 minecraft:crafting_shapeless: Shapeless Crafting
 minecraft:crafting_shaped: Shaped Crafting
+minecraft:crafting_dye: Dyeing
 minecraft:smithing_transform: Smithing
 minecraft:smelting: Smelting
 minecraft:smoking: Smoking
@@ -14,3 +15,4 @@ create:filling: Filling
 differentdoors:slide_to_swing: Slide to Swing (Shapeless Crafting)
 differentdoors:swing_to_slide: Swing to Slide (Shapeless Crafting)
 differentdoors:waxed_copper: Waxed Copper (Shapeless Crafting)
+playful_planes:potion_shaped: Potion Shaped Crafting

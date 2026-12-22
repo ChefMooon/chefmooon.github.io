@@ -592,6 +592,98 @@ class RecipeGeneratorTest < Minitest::Test
     assert_equal 1, result['template']['item']['count']
   end
 
+  def test_normalize_crafting_dye
+    recipe = {
+      'type' => 'minecraft:crafting_dye',
+      'category' => 'misc',
+      'dye' => '#minecraft:dyes',
+      'group' => 'dyed_armor',
+      'result' => {
+        'id' => 'breezebounce:velcro_boots'
+      },
+      'target' => 'breezebounce:velcro_boots'
+    }
+
+    assert Jekyll::RecipeGenerator::SchemaRegistry.lookup('minecraft:crafting_dye')
+    validation = call_private(:validate_recipe, 'velcro_boots_dyed', recipe, 'minecraft:crafting_dye')
+    assert validation[:valid], "Expected crafting_dye recipe to validate, got: #{validation[:errors]}"
+
+    result = call_private(:normalize_recipe_data, 'velcro_boots_dyed', recipe)
+    assert_equal 'minecraft:crafting_dye', result['type']
+    assert_equal 'misc', result['category']
+    assert_equal 'dyed_armor', result['group']
+    assert_instance_of Array, result['input']
+    assert_equal 2, result['input'].length
+    assert_equal 'breezebounce:velcro_boots', result['input'][0]['item']['id']
+    assert_equal 1, result['input'][0]['item']['count']
+    assert_equal 'minecraft:dyes', result['input'][1]['tag']['id']
+    assert_equal 1, result['input'][1]['tag']['count']
+    assert_equal 'breezebounce:velcro_boots', result['output']['item']['id']
+    assert_equal 1, result['output']['item']['count']
+  end
+
+  def test_normalize_playful_planes_potion_shaped
+    recipe = {
+      'type' => 'playful_planes:potion_shaped',
+      'category' => 'equipment',
+      'key' => {
+        'A' => 'minecraft:potion',
+        'B' => 'playful_planes:paper_plane'
+      },
+      'pattern' => [
+        ' A ',
+        'ABA',
+        ' A '
+      ],
+      'result' => {
+        'components' => {
+          'playful_planes:paper_plane_data' => {
+            'type' => 'potion',
+            'potion_contents' => {
+              'custom_effects' => [
+                {
+                  'amplifier' => 1,
+                  'duration' => 1,
+                  'id' => 'minecraft:instant_health',
+                  'show_icon' => true
+                }
+              ]
+            }
+          }
+        },
+        'count' => 1,
+        'id' => 'playful_planes:paper_plane'
+      }
+    }
+
+    assert Jekyll::RecipeGenerator::SchemaRegistry.lookup('playful_planes:potion_shaped')
+    validation = call_private(:validate_recipe, 'paper_plane_instant_health_ii', recipe, 'playful_planes:potion_shaped')
+    assert validation[:valid], "Expected potion_shaped recipe to validate, got: #{validation[:errors]}"
+
+    result = call_private(:normalize_recipe_data, 'paper_plane_instant_health_ii', recipe)
+    assert_equal 'playful_planes:potion_shaped', result['type']
+    assert_equal 'equipment', result['category']
+    assert_equal 'A', result['pattern']['1_0']
+    assert_equal 'B', result['pattern']['1_1']
+    assert_equal 'playful_planes:paper_plane', result['output']['item']['id']
+    assert_equal 1, result['output']['item']['count']
+
+    plane_data = result['output']['item'].dig('components', 'playful_planes:paper_plane_data')
+    assert_instance_of Hash, plane_data
+    assert_equal 'potion', plane_data['type']
+    assert_equal 'minecraft:instant_health', plane_data.dig('potion_contents', 'custom_effects', 0, 'id')
+    assert_equal 1, plane_data.dig('potion_contents', 'custom_effects', 0, 'amplifier')
+    assert_equal 1, plane_data.dig('potion_contents', 'custom_effects', 0, 'duration')
+    assert_equal true, plane_data.dig('potion_contents', 'custom_effects', 0, 'show_icon')
+
+    potion_input = result['input'].find { |i| i['key'] == 'A' }
+    plane_input = result['input'].find { |i| i['key'] == 'B' }
+    assert_equal 'minecraft:potion', potion_input['item']['id']
+    assert_equal 4, potion_input['item']['count']
+    assert_equal 'playful_planes:paper_plane', plane_input['item']['id']
+    assert_equal 1, plane_input['item']['count']
+  end
+
   # ========== EDGE CASES & ERROR HANDLING ==========
 
   def test_ingredient_with_default_count
