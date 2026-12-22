@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "ubesdelight:pandesal_ube",
+    "B": "#minecraft:leaves"
+  },
+  "pattern": [
+    "AAA",
+    "BBB"
+  ],
+  "result": {
+    "id": "ubesdelight:leaf_feast_pandesal_ube_half"
+  }
+}

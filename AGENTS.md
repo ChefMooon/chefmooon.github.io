@@ -104,6 +104,7 @@ include documentation in implementation plans and check it against the script.
 ## Deployment
 
 For intentional site releases, follow [release-site](.github/skills/release-site/SKILL.md); use [changelog-to-site-post](.github/skills/changelog-to-site-post/SKILL.md) for announcements.
+For a mod changelog post that only adds or edits files under `_posts/`, follow [release-mod-post](.github/skills/release-mod-post/SKILL.md).
 
 The working branch is `dev`; local commits are fine. Pushing to `main` deploys
 the site to GitHub Pages. Agents never push, merge to `main`, or tag without the

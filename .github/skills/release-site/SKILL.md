@@ -5,7 +5,7 @@ description: Prepare and verify an intentional versioned site release.
 
 # Release the site
 
-Use this checklist for an explicit site release request. Routine mod content updates retain their existing authorized publishing flow. Site releases carry a `major.minor.patch` version and a date, and are tagged in git as `v<version>` (for example `v2.0.2`). Do not create a GitHub release unless the owner says so.
+Use this checklist for an explicit site release request. Routine mod content updates follow [release-mod-post](../release-mod-post/SKILL.md). Site releases carry a `major.minor.patch` version and a date, and are tagged in git as `v<version>` (for example `v2.0.2`). Do not create a GitHub release unless the owner says so.
 
 ## Version
 

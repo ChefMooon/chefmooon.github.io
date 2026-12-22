@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "experience": 0.5,
+  "ingredient": "ubesdelight:pandesal_ube_raw",
+  "result": {
+    "id": "ubesdelight:pandesal_ube"
+  }
+}

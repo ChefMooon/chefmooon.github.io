@@ -13,6 +13,22 @@ for (const route of pages) {
         await prepare(page, { theme });
         await page.goto(route);
         const masks = await settle(page);
+        if (route === '/') {
+          // Recent Updates changes with every published post: pin the text to fixed
+          // placeholders (so card heights stay stable) and mask the cards.
+          await page.locator('.update-card').evaluateAll(cards => cards.forEach(card => {
+            card.querySelector('.update-card-date').textContent = 'Jan 1, 2000';
+            let mod = card.querySelector('.update-card-mod');
+            if (!mod) {
+              mod = document.createElement('div');
+              mod.className = 'update-card-mod';
+              card.querySelector('.update-card-title').before(mod);
+            }
+            mod.textContent = 'Mod';
+            card.querySelector('.update-card-title').textContent = 'Version - Update';
+          }));
+          masks.push(page.locator('.update-card'));
+        }
         await expect(page).toHaveScreenshot({ fullPage: true, mask: masks });
       });
     }

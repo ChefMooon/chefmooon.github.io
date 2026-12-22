@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "experience": 0.5,
+  "ingredient": "ubesdelight:ensaymada_raw",
+  "result": {
+    "id": "ubesdelight:ensaymada"
+  }
+}

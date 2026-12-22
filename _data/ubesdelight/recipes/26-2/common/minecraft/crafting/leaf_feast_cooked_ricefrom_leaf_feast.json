@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "farmersdelight:cooked_rice",
+    "farmersdelight:cooked_rice",
+    "farmersdelight:cooked_rice",
+    "farmersdelight:cooked_rice",
+    "farmersdelight:cooked_rice",
+    "farmersdelight:cooked_rice",
+    "ubesdelight:leaf_feast"
+  ],
+  "result": {
+    "id": "ubesdelight:leaf_feast_cooked_rice"
+  }
+}
