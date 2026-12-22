@@ -1,5 +1,16 @@
 # Site changelog
 
+## 2026-12-21 (version 2.0.3)
+
+### Added
+
+- Added a site updates tag for website announcements.
+- Added tag chips to site posts that link to each tag page.
+
+### Changed
+
+- Updated the GitHub Actions workflows to Node 24 versions.
+
 ## 2026-12-08 (security update)
 
 ### Security
