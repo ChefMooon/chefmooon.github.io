@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:fishes",
+    "#c:crops/onion",
+    "#c:crops/garlic",
+    "#c:crops/ginger",
+    "#c:crops/lemongrass",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "ubesdelight:kinilaw"
+  }
+}

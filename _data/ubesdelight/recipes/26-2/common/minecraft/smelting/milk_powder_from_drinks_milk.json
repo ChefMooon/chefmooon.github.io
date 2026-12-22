@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "experience": 0.2,
+  "ingredient": "#c:drinks/milk",
+  "result": {
+    "id": "ubesdelight:milk_powder"
+  }
+}

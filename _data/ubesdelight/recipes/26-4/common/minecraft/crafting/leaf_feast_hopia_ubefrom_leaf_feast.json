@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "ubesdelight:hopia_ube",
+    "ubesdelight:hopia_ube",
+    "ubesdelight:hopia_ube",
+    "ubesdelight:hopia_ube",
+    "ubesdelight:hopia_ube",
+    "ubesdelight:hopia_ube",
+    "ubesdelight:leaf_feast"
+  ],
+  "result": {
+    "id": "ubesdelight:leaf_feast_hopia_ube"
+  }
+}
