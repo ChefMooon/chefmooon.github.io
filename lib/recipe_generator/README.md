@@ -24,6 +24,7 @@ _plugins/
       mod_create.rb                # create:milling, create:mixing, create:emptying, create:filling
       mod_ubesdelight.rb           # ubesdelight:baking_mat
       mod_differentdoors.rb        # differentdoors:slide_to_swing/swing_to_slide/waxed_copper
+      mod_playfulplanes.rb         # playful_planes:potion_shaped
 ```
 
 ## How It Works
