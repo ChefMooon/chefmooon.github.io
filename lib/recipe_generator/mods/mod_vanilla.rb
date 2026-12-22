@@ -76,6 +76,21 @@ module Jekyll
           }
         end
 
+        def normalize_crafting_dye(recipe_key, recipe_data)
+          {
+            'filename'        => recipe_key,
+            'load_conditions' => normalize_load_conditions(recipe_data),
+            'type'            => recipe_data['type'],
+            'category'        => recipe_data['category'] || 'misc',
+            'group'           => recipe_data['group'],
+            'input'           => [
+              normalize_input(recipe_data['target']),
+              normalize_input(recipe_data['dye'])
+            ],
+            'output'          => normalize_output(recipe_data['result'])
+          }
+        end
+
         def normalize_smithing(recipe_key, recipe_data)
           addition = normalize_smithing_input(recipe_data['addition'])
           template = normalize_smithing_input(recipe_data['template'])
@@ -152,6 +167,15 @@ Jekyll::RecipeGenerator::SchemaRegistry.register(
     field_types: { 'ingredients' => [Array], 'result' => [Hash, String] }
   },
   normalize_method: :normalize_crafting_shapeless
+)
+
+Jekyll::RecipeGenerator::SchemaRegistry.register(
+  'minecraft:crafting_dye',
+  schema: {
+    required_fields: ['target', 'dye', 'result'],
+    field_types: { 'target' => [Hash, String], 'dye' => [Hash, String], 'result' => [Hash, String] }
+  },
+  normalize_method: :normalize_crafting_dye
 )
 
 Jekyll::RecipeGenerator::SchemaRegistry.register(

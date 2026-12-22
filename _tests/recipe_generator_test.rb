@@ -592,6 +592,36 @@ class RecipeGeneratorTest < Minitest::Test
     assert_equal 1, result['template']['item']['count']
   end
 
+  def test_normalize_crafting_dye
+    recipe = {
+      'type' => 'minecraft:crafting_dye',
+      'category' => 'misc',
+      'dye' => '#minecraft:dyes',
+      'group' => 'dyed_armor',
+      'result' => {
+        'id' => 'breezebounce:velcro_boots'
+      },
+      'target' => 'breezebounce:velcro_boots'
+    }
+
+    assert Jekyll::RecipeGenerator::SchemaRegistry.lookup('minecraft:crafting_dye')
+    validation = call_private(:validate_recipe, 'velcro_boots_dyed', recipe, 'minecraft:crafting_dye')
+    assert validation[:valid], "Expected crafting_dye recipe to validate, got: #{validation[:errors]}"
+
+    result = call_private(:normalize_recipe_data, 'velcro_boots_dyed', recipe)
+    assert_equal 'minecraft:crafting_dye', result['type']
+    assert_equal 'misc', result['category']
+    assert_equal 'dyed_armor', result['group']
+    assert_instance_of Array, result['input']
+    assert_equal 2, result['input'].length
+    assert_equal 'breezebounce:velcro_boots', result['input'][0]['item']['id']
+    assert_equal 1, result['input'][0]['item']['count']
+    assert_equal 'minecraft:dyes', result['input'][1]['tag']['id']
+    assert_equal 1, result['input'][1]['tag']['count']
+    assert_equal 'breezebounce:velcro_boots', result['output']['item']['id']
+    assert_equal 1, result['output']['item']['count']
+  end
+
   def test_normalize_playful_planes_potion_shaped
     recipe = {
       'type' => 'playful_planes:potion_shaped',
